@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>社会人のための学びの場</title>
-<meta name="claude:search" content="社会人の学び直しのための学問案内サイト。自然科学・工学・医学・農学・社会科学・人文学の6分野27学問を路線図のような目次で案内し、各学問の解説と、発見や理論で社会に貢献した人物の功績を日英併記で紹介する。テーマ別の人物と功績のページもある。">
+<meta name="claude:search" content="社会人の学び直しのための学問案内サイト。自然科学・工学・医学・農学・社会科学・人文学の6分野29学問を路線図のような目次で案内し、各学問の解説と、発見や理論で社会に貢献した人物の功績を日英併記で紹介する。テーマ別の人物と功績のページもある。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500;700;900&family=Figtree:wght@500;700;800&display=swap" rel="stylesheet">
@@ -134,8 +134,10 @@ const FIELDS=[
 const SUBJ=[
 {id:'math',f:'natural',ja:'数学',en:'Mathematics',d:'数・形・変化・確からしさを、論理だけで確かめる学問です。答えが正しいことを「証明」によって示すのが最大の特徴です。',t:['数と式|Numbers and Algebra','図形と幾何|Geometry','微分と積分|Calculus','確率と統計|Probability and Statistics','線形代数|Linear Algebra','論理と集合|Logic and Sets'],u:'データ分析、金利やコストの計算、筋道を立てた説明など、仕事で数字を扱うあらゆる場面の基礎になります。'},
 {id:'physics',f:'natural',ja:'物理学',en:'Physics',d:'物の動き、力、熱、光、電気、原子など、自然の最も基本的な法則を探る学問です。少ない法則で多くの現象を説明しようとします。',t:['力と運動|Force and Motion','熱とエネルギー|Heat and Energy','波と光|Waves and Light','電気と磁気|Electricity and Magnetism','相対性理論|Relativity','量子の世界|Quantum Physics'],u:'エネルギー問題、機械や電子機器の仕組み、科学ニュースを理解する力につながります。'},
+{id:'astronomy',f:'natural',ja:'天文学・宇宙科学',en:'Astronomy & Space Science',d:'星・惑星・銀河、そして宇宙全体の成り立ちと進化を、観測と物理法則によって研究する学問です。',t:['太陽系と惑星|The Solar System and Planets','恒星の一生|The Lives of Stars','銀河と宇宙の構造|Galaxies and Cosmic Structure','宇宙の始まりと膨張|The Big Bang and Cosmic Expansion','望遠鏡と観測技術|Telescopes and Observation','宇宙開発と探査|Space Exploration'],u:'暦や時刻、GPSなどの衛星技術、宇宙ビジネスのニュースの理解に役立ちます。夜空を見上げる楽しみも深まります。'},
 {id:'chemistry',f:'natural',ja:'化学',en:'Chemistry',d:'物質が何からできていて、どのように変化するのかを調べる学問です。原子と分子の組み合わせで、身の回りの物の性質を説明します。',t:['原子と元素|Atoms and Elements','周期表|The Periodic Table','化学反応|Chemical Reactions','酸と塩基|Acids and Bases','有機化学|Organic Chemistry','高分子と材料|Polymers and Materials'],u:'素材・食品・医薬品・環境対策など製造業の多くを支えます。薬品や洗剤を安全に扱う判断にも役立ちます。'},
 {id:'biology',f:'natural',ja:'生物学',en:'Biology',d:'生き物の体の仕組み、遺伝、進化、そして生き物どうしや環境との関係を探る学問です。',t:['細胞|Cells','遺伝とDNA|Genetics and DNA','進化|Evolution','生態系|Ecosystems','体の仕組み|Physiology','微生物|Microbiology'],u:'健康・食・環境のニュースを読み解く力や、バイオ産業を理解する土台になります。'},
+{id:'earth-science',f:'natural',ja:'地球科学',en:'Earth Science',d:'地球の内部・大地・海・大気の仕組みと、地震・火山・気象などの自然現象を研究する学問です。',t:['地質学と岩石|Geology','プレートと地震・火山|Plate Tectonics, Earthquakes and Volcanoes','海洋学|Oceanography','気象学|Meteorology','気候と気候変動|Climate and Climate Change','自然災害と防災|Natural Hazards and Disaster Prevention'],u:'地震や豪雨などの災害への備え、天気予報や気候変動のニュースを正しく読み解く力になります。'},
 {id:'info-science',f:'natural',ja:'情報科学',en:'Information Science',d:'情報とは何か、計算とは何かを理論的に研究する学問です。アルゴリズム（計算の手順）や計算の限界を扱います。',t:['情報量とビット|Information and Bits','アルゴリズム|Algorithms','データ構造|Data Structures','計算理論|Theory of Computation','人工知能の基礎|Foundations of AI','暗号|Cryptography'],u:'AIやデジタル化を、使われる側ではなく使いこなす側として理解するための基礎です。'},
 {id:'mechanical',f:'engineering',ja:'機械工学',en:'Mechanical Engineering',d:'動く仕組みを設計する学問です。力・熱・流れ・材料の知識をもとに、エンジンやロボット、生産設備をつくります。',t:['材料力学|Strength of Materials','熱力学|Thermodynamics','流体力学|Fluid Mechanics','機械力学|Machine Dynamics','設計と製図|Design and Drafting','ロボット工学|Robotics'],u:'製造業の現場、設備の保全、自動車やロボット産業を理解するのに役立ちます。'},
 {id:'electrical',f:'engineering',ja:'電気・電子工学',en:'Electrical & Electronic Engineering',d:'電気をつくり、送り、使う技術と、電子回路・通信の技術を扱う学問です。',t:['電気回路|Electric Circuits','電磁気|Electromagnetism','発電と送電|Power Generation and Transmission','電子回路と半導体|Electronics and Semiconductors','通信|Telecommunications','制御|Control Engineering'],u:'電力・家電・半導体・通信インフラなど、現代生活の基盤を理解できます。'},
@@ -161,6 +163,7 @@ const SUBJ=[
 ];
 const THEMES=[
 {id:'laws',ja:'数と自然の法則',en:'Numbers and the Laws of Nature',d:'証明と法則によって、数・形・宇宙の動きを説明できるようにした人々。'},
+{id:'cosmos',ja:'宇宙と地球',en:'Space and the Earth',d:'宇宙の姿や、地球の大地・海・大気の仕組みを明らかにした人々。'},
 {id:'matter',ja:'物質と生命の仕組み',en:'Matter and Life',d:'物質が何からできているか、生命がどう受け継がれ変化するかを明らかにした人々。'},
 {id:'power',ja:'動力・電気・通信',en:'Power, Electricity and Communication',d:'蒸気から電気、電波まで、社会を動かすエネルギーと通信の技術を切り開いた人々。'},
 {id:'computing',ja:'情報とコンピュータ',en:'Information and Computing',d:'計算と情報を理論化し、コンピュータとインターネットを形にした人々。'},
@@ -180,10 +183,20 @@ const P=[
 {n:'関孝和',o:'Seki Takakazu',b:1642,y:'1642年頃–1708年',c:'日本',s:['math'],t:'laws',k:'和算の発展、行列式の考え方',a:'江戸時代の和算家。文字を使って方程式を紙の上で扱う方法（傍書法）を整え、1683年には行列式の考え方を、ヨーロッパのライプニッツとほぼ同時期に示しました。'},
 {n:'ゴットフリート・ライプニッツ',o:'Gottfried Wilhelm Leibniz',b:1646,y:'1646–1716年',c:'ドイツ',s:['math','info-science'],t:'laws',k:'微分積分学、二進法',a:'ニュートンとは独立に微分積分学を発見し、1684年に発表。現在も使われる dx や ∫ の記号を考案しました。0と1で数を表す二進法の研究は、コンピュータの先駆けとなりました。'},
 {n:'カール・フリードリヒ・ガウス',o:'Carl Friedrich Gauss',b:1777,y:'1777–1855年',c:'ドイツ',s:['math','physics'],t:'laws',k:'整数論の体系化、正規分布',a:'18歳で正十七角形が定規とコンパスで作図できることを証明。1801年『数論研究』で整数論を体系化し、正規分布や最小二乗法など統計の基礎も築きました。「数学の王」と呼ばれます。'},
-{n:'ガリレオ・ガリレイ',o:'Galileo Galilei',b:1564,y:'1564–1642年',c:'イタリア',s:['physics'],t:'laws',k:'望遠鏡による観測、実験による科学',a:'自作の望遠鏡で木星の衛星や月の凹凸を観測（1610年）し、地動説を支持。物体の落下や振り子を実験と数学で調べ、近代科学の方法を切り開きました。'},
-{n:'アイザック・ニュートン',o:'Isaac Newton',b:1642,y:'1642–1727年',c:'イギリス',s:['physics','math'],t:'laws',k:'運動の三法則、万有引力の法則',a:'1687年『プリンキピア』で運動の三法則と万有引力の法則を示し、地上の物体と天体の動きを同じ法則で説明しました。微積分の発見、光の研究でも知られます。'},
+{n:'ガリレオ・ガリレイ',o:'Galileo Galilei',b:1564,y:'1564–1642年',c:'イタリア',s:['physics','astronomy'],t:'laws',k:'望遠鏡による観測、実験による科学',a:'自作の望遠鏡で木星の衛星や月の凹凸を観測（1610年）し、地動説を支持。物体の落下や振り子を実験と数学で調べ、近代科学の方法を切り開きました。'},
+{n:'アイザック・ニュートン',o:'Isaac Newton',b:1642,y:'1642–1727年',c:'イギリス',s:['physics','math','astronomy'],t:'laws',k:'運動の三法則、万有引力の法則',a:'1687年『プリンキピア』で運動の三法則と万有引力の法則を示し、地上の物体と天体の動きを同じ法則で説明しました。微積分の発見、光の研究でも知られます。'},
 {n:'アルベルト・アインシュタイン',o:'Albert Einstein',b:1879,y:'1879–1955年',c:'ドイツ生まれ',s:['physics'],t:'laws',k:'相対性理論、光量子仮説',a:'1905年に特殊相対性理論と光量子仮説を発表し、1915〜16年に一般相対性理論を完成。時間と空間の考え方を根本から変えました。1921年ノーベル物理学賞（光電効果の理論）。'},
 {n:'湯川秀樹',o:'Hideki Yukawa',b:1907,y:'1907–1981年',c:'日本',s:['physics'],t:'laws',k:'中間子理論',a:'1935年、原子核の中で陽子と中性子を結びつける力を、未知の粒子「中間子」が仲立ちすると予言。のちに実際に発見され、1949年に日本人で初めてノーベル賞（物理学賞）を受けました。'},
+{n:'ニコラウス・コペルニクス',o:'Nicolaus Copernicus',b:1473,y:'1473–1543年',c:'ポーランド',s:['astronomy'],t:'cosmos',k:'地動説',a:'地球などの惑星が太陽のまわりを回っているとする地動説を唱え、1543年『天球回転論』で発表しました。天動説が常識だった時代に宇宙の見方を大きく転換させ、「コペルニクス的転回」という言葉を残しました。'},
+{n:'ヨハネス・ケプラー',o:'Johannes Kepler',b:1571,y:'1571–1630年',c:'ドイツ',s:['astronomy','physics'],t:'cosmos',k:'惑星運動の三法則',a:'ティコ・ブラーエの精密な観測記録を分析し、惑星が楕円の軌道を描くことなど、惑星の運動の三法則を発見しました（1609年・1619年に発表）。のちにニュートンの万有引力の法則の土台となりました。'},
+{n:'ヘンリエッタ・スワン・リービット',o:'Henrietta Swan Leavitt',b:1868,y:'1868–1921年',c:'アメリカ',s:['astronomy'],t:'cosmos',k:'変光星を使った宇宙の距離の測り方',a:'明るさが周期的に変わる星（ケフェイド変光星）では、変光の周期が長いほど本来の明るさが大きいことを発見しました（1912年）。遠くの天体までの距離を測る「ものさし」となり、銀河や宇宙膨張の発見につながりました。'},
+{n:'エドウィン・ハッブル',o:'Edwin Hubble',b:1889,y:'1889–1953年',c:'アメリカ',s:['astronomy'],t:'cosmos',k:'銀河系の外の銀河、宇宙の膨張',a:'1924年頃、アンドロメダ星雲が天の川銀河の外にある別の銀河であることを示しました。1929年には遠い銀河ほど速く遠ざかっていることを示し、宇宙が膨張していることの観測的な証拠となりました。'},
+{n:'伊能忠敬',o:'Ino Tadataka',b:1745,y:'1745–1818年',c:'日本',s:['earth-science'],t:'cosmos',k:'実測による日本地図',a:'50歳を過ぎてから天文学と測量を学び、1800年から17年かけて全国の海岸線などを歩いて測量しました。その成果は没後の1821年に「大日本沿海輿地全図」として完成し、きわめて正確な日本地図となりました。'},
+{n:'チャールズ・ライエル',o:'Charles Lyell',b:1797,y:'1797–1875年',c:'イギリス（スコットランド）',s:['earth-science'],t:'cosmos',k:'『地質学原理』、斉一説',a:'1830〜33年『地質学原理』で、現在も見られる侵食や堆積などの働きが長い時間積み重なって地形がつくられたと説きました（斉一説）。地球の歴史の長さを示し、ダーウィンにも影響を与えました。'},
+{n:'マシュー・フォンテーン・モーリー',o:'Matthew Fontaine Maury',b:1806,y:'1806–1873年',c:'アメリカ',s:['earth-science','fisheries'],t:'cosmos',k:'海洋学の基礎、風と海流の図',a:'船の航海日誌を大量に集めて風と海流を分析し、航海用の図を作って航海日数を大きく短縮させました。1855年『海の自然地理学』を著し、「海洋学の父」と呼ばれます。'},
+{n:'大森房吉',o:'Omori Fusakichi',b:1868,y:'1868–1923年',c:'日本',s:['earth-science'],t:'cosmos',k:'余震の法則、震源距離の公式',a:'大地震のあとの余震の回数が時間とともに減っていく規則（大森公式、1894年）や、初期微動の長さから震源までの距離を求める式を示しました。地震計の改良にも取り組み、日本の地震学の基礎を築きました。'},
+{n:'アルフレート・ヴェーゲナー',o:'Alfred Wegener',b:1880,y:'1880–1930年',c:'ドイツ',s:['earth-science'],t:'cosmos',k:'大陸移動説',a:'大西洋をはさむ大陸の海岸線の形や化石の分布から、大陸はかつて一つで、移動して現在の形になったと唱えました（1912年発表、1915年『大陸と海洋の起源』）。のちのプレートテクトニクス理論の先駆けです。'},
+{n:'藤田哲也',o:'Tetsuya Theodore Fujita',b:1920,y:'1920–1998年',c:'日本生まれ、アメリカ',s:['earth-science'],t:'cosmos',k:'竜巻の強さの尺度、ダウンバーストの発見',a:'被害の状況から竜巻の風速を推定する「藤田スケール（Fスケール）」を1971年に考案。航空機事故の原因となる強い下降気流「ダウンバースト」を突き止め、空の安全に大きく貢献しました。'},
 {n:'アントワーヌ・ラヴォアジエ',o:'Antoine Lavoisier',b:1743,y:'1743–1794年',c:'フランス',s:['chemistry'],t:'matter',k:'質量保存の法則、燃焼の理論',a:'精密な重さの測定で、化学反応の前後で物質の質量の合計は変わらないこと（質量保存の法則）を示しました。燃焼が酸素との結びつきであることを明らかにし、「近代化学の父」と呼ばれます。'},
 {n:'ドミトリ・メンデレーエフ',o:'Dmitri Mendeleev',b:1834,y:'1834–1907年',c:'ロシア',s:['chemistry'],t:'matter',k:'元素の周期表',a:'1869年、元素を原子の重さの順に並べると性質が周期的にくり返すことに気づき、周期表を発表。空欄に入る未発見の元素の性質まで予言し、のちに的中しました。'},
 {n:'マリ・キュリー',o:'Marie Curie',b:1867,y:'1867–1934年',c:'ポーランド生まれ、フランス',s:['chemistry','physics'],t:'matter',k:'放射能の研究、ポロニウムとラジウムの発見',a:'夫ピエールと共に放射能を研究し、1898年にポロニウムとラジウムを発見。1903年ノーベル物理学賞、1911年ノーベル化学賞と、2つの分野で受賞しました。'},

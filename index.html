@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>社会人のための学びの場</title>
-<meta name="claude:search" content="社会人の学び直しのための学問案内サイト。自然科学・工学・医学・農学・社会科学・人文学の6分野28学問を路線図のような目次で案内し、各学問の解説と、発見や理論で社会に貢献した人物の功績を日英併記で紹介する。テーマ別の人物と功績のページもある。">
+<meta name="claude:search" content="社会人の学び直しのための学問案内サイト。自然科学・工学・医学・農学・社会科学・人文学の6分野29学問を路線図のような目次で案内し、各学問の解説と、発見や理論で社会に貢献した人物の功績を日英併記で紹介する。テーマ別の人物と功績のページもある。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500;700;900&family=Figtree:wght@500;700;800&display=swap" rel="stylesheet">
@@ -54,7 +54,7 @@ h1 .en,h2 .en,h3 .en{display:block;margin-top:6px;font-size:max(.42em,14px);font
 .st em{font:500 11px/1.25 Figtree,sans-serif;color:var(--sub);font-style:normal}
 .st:hover i,.st:focus-visible i{transform:scale(1.12);background:var(--c)}
 a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
-@media(max-width:760px){.route{grid-template-columns:minmax(0,1fr);gap:10px}.st em{display:none}.st b{font-size:13px}}
+@media(max-width:760px){.route{grid-template-columns:minmax(0,1fr);gap:10px}.st em{display:none}.st b{font-size:13px}.st i{width:32px;height:32px;border-width:6px}.track::before{top:11px}}
 /* sections */
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:16px;margin-top:22px}
 .card{background:var(--card);border-radius:16px;padding:20px;display:flex;flex-direction:column;gap:8px}
@@ -138,7 +138,8 @@ const SUBJ=[
 {id:'chemistry',f:'natural',ja:'化学',en:'Chemistry',d:'物質が何からできていて、どのように変化するのかを調べる学問です。原子と分子の組み合わせで、身の回りの物の性質を説明します。',t:['原子と元素|Atoms and Elements','周期表|The Periodic Table','化学反応|Chemical Reactions','酸と塩基|Acids and Bases','有機化学|Organic Chemistry','高分子と材料|Polymers and Materials'],u:'素材・食品・医薬品・環境対策など製造業の多くを支えます。薬品や洗剤を安全に扱う判断にも役立ちます。'},
 {id:'biology',f:'natural',ja:'生物学',en:'Biology',d:'生き物の体の仕組み、遺伝、進化、そして生き物どうしや環境との関係を探る学問です。',t:['細胞|Cells','遺伝とDNA|Genetics and DNA','進化|Evolution','生態系|Ecosystems','体の仕組み|Physiology','微生物|Microbiology'],u:'健康・食・環境のニュースを読み解く力や、バイオ産業を理解する土台になります。'},
 {id:'earth-science',f:'natural',ja:'地球科学',en:'Earth Science',d:'地球の内部・大地・海・大気の仕組みと、地震・火山・気象などの自然現象を研究する学問です。',t:['地質学と岩石|Geology','プレートと地震・火山|Plate Tectonics, Earthquakes and Volcanoes','海洋学|Oceanography','気象学|Meteorology','気候と気候変動|Climate and Climate Change','自然災害と防災|Natural Hazards and Disaster Prevention'],u:'地震や豪雨などの災害への備え、天気予報や気候変動のニュースを正しく読み解く力になります。'},
-{id:'info-science',f:'natural',ja:'情報科学',en:'Information Science',d:'情報とは何か、計算とは何かを理論的に研究する学問です。アルゴリズム（計算の手順）や計算の限界を扱います。',t:['情報量とビット|Information and Bits','アルゴリズム|Algorithms','データ構造|Data Structures','計算理論|Theory of Computation','人工知能の基礎|Foundations of AI','暗号|Cryptography'],u:'AIやデジタル化を、使われる側ではなく使いこなす側として理解するための基礎です。'},
+{id:'info-science',f:'natural',ja:'情報科学',en:'Information Science',d:'情報とは何か、計算とは何かを理論的に研究する学問です。アルゴリズム（計算の手順）や計算の限界を扱います。',t:['情報量とビット|Information and Bits','アルゴリズム|Algorithms','データ構造|Data Structures','計算理論|Theory of Computation','計算の複雑さ|Computational Complexity','暗号|Cryptography'],u:'AIやデジタル化を、使われる側ではなく使いこなす側として理解するための基礎です。'},
+{id:'ai',f:'natural',ja:'人工知能（AI）',en:'Artificial Intelligence',d:'学習・推論・認識・言葉の理解など、人間の知的な働きをコンピュータで実現する方法を研究する学問です。情報科学から生まれ、数学・統計・脳科学・言語学とも深く結びついています。',t:['機械学習|Machine Learning','ニューラルネットワークと深層学習|Neural Networks and Deep Learning','自然言語処理と生成AI|Natural Language Processing and Generative AI','画像認識|Computer Vision','探索と推論|Search and Reasoning','AIの倫理と社会|AI Ethics and Society'],u:'生成AIを仕事で上手に使う力、AIの得意・不得意を見きわめる目、AIに関わるルールやリスクを判断する基礎になります。'},
 {id:'mechanical',f:'engineering',ja:'機械工学',en:'Mechanical Engineering',d:'動く仕組みを設計する学問です。力・熱・流れ・材料の知識をもとに、エンジンやロボット、生産設備をつくります。',t:['材料力学|Strength of Materials','熱力学|Thermodynamics','流体力学|Fluid Mechanics','機械力学|Machine Dynamics','設計と製図|Design and Drafting','ロボット工学|Robotics'],u:'製造業の現場、設備の保全、自動車やロボット産業を理解するのに役立ちます。'},
 {id:'electrical',f:'engineering',ja:'電気・電子工学',en:'Electrical & Electronic Engineering',d:'電気をつくり、送り、使う技術と、電子回路・通信の技術を扱う学問です。',t:['電気回路|Electric Circuits','電磁気|Electromagnetism','発電と送電|Power Generation and Transmission','電子回路と半導体|Electronics and Semiconductors','通信|Telecommunications','制御|Control Engineering'],u:'電力・家電・半導体・通信インフラなど、現代生活の基盤を理解できます。'},
 {id:'architecture',f:'engineering',ja:'建築学',en:'Architecture',d:'人が安全・快適に過ごせる建物とまちをつくる学問です。構造の強さから環境、デザイン、歴史まで幅広く扱います。',t:['建築構造と耐震|Structures and Seismic Design','建築計画|Architectural Planning','建築環境と省エネ|Building Environment and Energy','建築史|History of Architecture','都市計画|Urban Planning','建築材料|Building Materials'],u:'住まい選び、防災、まちづくりへの参加などに直結します。'},
@@ -213,9 +214,14 @@ const P=[
 {n:'ニコラ・テスラ',o:'Nikola Tesla',b:1856,y:'1856–1943年',c:'オーストリア帝国（現クロアチア）生まれ、アメリカ',s:['electrical'],t:'power',k:'交流モーター、交流送電',a:'交流で動く誘導電動機を発明し（1888年に特許）、交流による発電・送電の実用化に導きました。今日の電力網の多くは交流方式です。磁束密度の単位「テスラ」に名を残します。'},
 {n:'八木秀次',o:'Hidetsugu Yagi',b:1886,y:'1886–1976年',c:'日本',s:['electrical'],t:'power',k:'八木・宇田アンテナ',a:'1926年、宇田新太郎と共に、特定の方向の電波を強く受信できる「八木・宇田アンテナ」を発表。テレビ放送の受信用アンテナとして世界中に普及しました。'},
 {n:'エイダ・ラブレス',o:'Ada Lovelace',b:1815,y:'1815–1852年',c:'イギリス',s:['info-science'],t:'computing',k:'世界初のプログラムとされる手順',a:'1843年、バベッジが設計した計算機「解析機関」の解説に、ベルヌーイ数を計算する手順を書き加えました。世界初のプログラムとされ、計算機が数以外の記号も扱えると見抜いていました。'},
-{n:'アラン・チューリング',o:'Alan Turing',b:1912,y:'1912–1954年',c:'イギリス',s:['info-science','math'],t:'computing',k:'チューリングマシン、計算の理論',a:'1936年、計算の手順を抽象化した「チューリングマシン」を考案し、機械で計算できることの限界を示しました。第二次世界大戦中は暗号解読に貢献し、1950年には機械の知能を問う「チューリング・テスト」を提案しました。'},
+{n:'アラン・チューリング',o:'Alan Turing',b:1912,y:'1912–1954年',c:'イギリス',s:['info-science','math','ai'],t:'computing',k:'チューリングマシン、計算の理論',a:'1936年、計算の手順を抽象化した「チューリングマシン」を考案し、機械で計算できることの限界を示しました。第二次世界大戦中は暗号解読に貢献し、1950年には機械の知能を問う「チューリング・テスト」を提案しました。'},
 {n:'クロード・シャノン',o:'Claude Shannon',b:1916,y:'1916–2001年',c:'アメリカ',s:['info-science','electrical'],t:'computing',k:'情報理論',a:'1948年の論文「通信の数学的理論」で、情報の量をビット（bit）で測る情報理論を確立。あらゆるデジタル通信やデータ圧縮の理論的な土台となりました。'},
 {n:'ジョン・フォン・ノイマン',o:'John von Neumann',b:1903,y:'1903–1957年',c:'ハンガリー生まれ、アメリカ',s:['info-science','info-eng','math'],t:'computing',k:'プログラム内蔵方式（ノイマン型）',a:'プログラムをデータと同じようにメモリに記憶して実行する方式を1945年の報告書で示し、現在のほとんどのコンピュータの基本設計となりました。ゲーム理論の創始者の一人でもあります。'},
+{n:'ジョン・マッカーシー',o:'John McCarthy',b:1927,y:'1927–2011年',c:'アメリカ',s:['ai','info-science'],t:'computing',k:'「人工知能」という言葉の提案、LISP',a:'1956年のダートマス会議を呼びかけ、その提案書で「人工知能（Artificial Intelligence）」という言葉を使い、AIを研究分野として確立しました。1958年にはAI研究で長く使われたプログラミング言語LISPを考案。1971年チューリング賞。'},
+{n:'マーヴィン・ミンスキー',o:'Marvin Minsky',b:1927,y:'1927–2016年',c:'アメリカ',s:['ai'],t:'computing',k:'AI研究の基礎づくり、『心の社会』',a:'ダートマス会議の提案者の一人で、マサチューセッツ工科大学（MIT）でAI研究の拠点をつくりました。知能は多数の単純な働きの組み合わせから生まれるとする『心の社会』（1986年）を著しました。1969年チューリング賞。'},
+{n:'フランク・ローゼンブラット',o:'Frank Rosenblatt',b:1928,y:'1928–1971年',c:'アメリカ',s:['ai','psychology'],t:'computing',k:'パーセプトロン',a:'1958年、脳の神経細胞をまねて、例から学習して図形などを見分ける仕組み「パーセプトロン」を発表しました。現在のニューラルネットワークと深層学習の出発点となった研究です。'},
+{n:'福島邦彦',o:'Kunihiko Fukushima',b:1936,y:'1936年生まれ',c:'日本',s:['ai'],t:'computing',k:'ネオコグニトロン（画像認識AIの原型）',a:'1979〜80年に、脳の視覚の仕組みをヒントにした多層の神経回路モデル「ネオコグニトロン」を発表しました。現在の画像認識AIで使われる畳み込みニューラルネットワークの原型とされます。'},
+{n:'ジェフリー・ヒントン',o:'Geoffrey Hinton',b:1947,y:'1947年生まれ',c:'イギリス生まれ、カナダ',s:['ai'],t:'computing',k:'深層学習（ディープラーニング）',a:'1986年、ラメルハートらと共に、多層のニューラルネットワークを学習させる「誤差逆伝播法」を広めました。2012年以降の深層学習の飛躍を導き、2018年チューリング賞、2024年ノーベル物理学賞を受けました。'},
 {n:'グレース・ホッパー',o:'Grace Hopper',b:1906,y:'1906–1992年',c:'アメリカ',s:['info-eng'],t:'computing',k:'コンパイラの先駆け、COBOL',a:'1952年、人に分かりやすい命令を機械語に翻訳するプログラム（コンパイラ）の先駆け「A-0」を開発。事務処理用のプログラミング言語COBOLの誕生にも大きく貢献しました。'},
 {n:'デニス・リッチー',o:'Dennis Ritchie',b:1941,y:'1941–2011年',c:'アメリカ',s:['info-eng'],t:'computing',k:'C言語、UNIX',a:'1972年頃にプログラミング言語Cを開発し、ケン・トンプソンと共にOS「UNIX」をつくりました。CとUNIXは現在のOSやインターネットのサーバーの土台です。1983年チューリング賞。'},
 {n:'ヴィントン・サーフ',o:'Vinton Cerf',b:1943,y:'1943年生まれ',c:'アメリカ',s:['info-eng'],t:'computing',k:'インターネットの通信規約 TCP/IP',a:'1974年、ロバート・カーンと共に、ネットワーク同士をつなぐ通信の決まりごと「TCP/IP」を設計。現在のインターネットの基本となり、「インターネットの父」の一人と呼ばれます。'},

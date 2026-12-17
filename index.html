@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>社会人のための学びの場</title>
+<meta name="claude:search" content="社会人の学び直しのための学問案内サイト。自然科学・工学・医学・農学・社会科学・人文学の6分野27学問を路線図のような目次で案内し、各学問の解説と、発見や理論で社会に貢献した人物の功績を日英併記で紹介する。テーマ別の人物と功績のページもある。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500;700;900&family=Figtree:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0e1116);--ink:light-dark(#111418,#eef1f5);--sub:light-dark(#4a525c,#a9b2bd);
+--line:light-dark(#e3e6ea,#262c35);--card:light-dark(#f5f6f8,#171b22);
+--c-natural:#0a5cff;--c-engineering:#f08c00;--c-medicine:#e6261f;--c-agriculture:#00a05a;--c-social:#0095a8;--c-humanities:#c2367c}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.75 "Zen Kaku Gothic New","Hiragino Sans","Noto Sans JP",sans-serif;overflow-x:clip}
+a{color:inherit}
+.en{font-family:Figtree,"Zen Kaku Gothic New",sans-serif;font-weight:500;color:var(--sub);font-size:.82em;letter-spacing:.01em}
+.wrap{max-width:1240px;margin:0 auto;padding-left:max(16px,4vw);padding-right:max(16px,4vw)}
+.band{padding-block:clamp(28px,4vw,60px)}
+header.top{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+header.top .wrap{display:flex;align-items:center;gap:12px 20px;flex-wrap:wrap;min-height:60px;padding-block:6px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:900;font-size:17px;line-height:1.2}
+.logo svg{flex:none}
+.logo small{display:block;font:600 12px/1.2 Figtree,sans-serif;color:var(--sub)}
+nav.main{display:flex;gap:4px;margin-left:auto;flex-wrap:wrap}
+nav.main a{text-decoration:none;padding:10px 14px;border-radius:999px;font-weight:700;font-size:15px;line-height:1.2;text-align:center}
+nav.main a span{display:block;font:500 11px/1.2 Figtree,sans-serif;color:var(--sub)}
+nav.main a[aria-current=page]{background:var(--ink);color:var(--bg)}
+nav.main a[aria-current=page] span{color:var(--bg);opacity:.8}
+h1,h2,h3{line-height:1.2;margin:0}
+h1{font-size:clamp(32px,5.2vw,52px);font-weight:900;letter-spacing:-.01em}
+h2{font-size:clamp(24px,3vw,32px);font-weight:900}
+h3{font-size:19px;font-weight:700}
+h1 .en,h2 .en,h3 .en{display:block;margin-top:6px;font-size:max(.42em,14px);font-weight:700}
+.lead{font-size:17px;max-width:42em;color:var(--sub);margin:14px 0 0}
+/* hero */
+.hero{display:grid;grid-template-columns:minmax(0,1fr);gap:28px}
+.hero p{margin:0}
+/* route map */
+.map{display:grid;gap:14px;margin-top:8px}
+.route{display:grid;grid-template-columns:220px minmax(0,1fr);align-items:center;gap:14px}
+.route .name{display:block;text-decoration:none;background:var(--c);color:#fff;border-radius:14px;padding:12px 16px;font-weight:900;font-size:18px;line-height:1.25}
+.route .name span{display:block;font:700 12px/1.3 Figtree,sans-serif;opacity:.9}
+.route .name:hover,.route .name:focus-visible{filter:brightness(1.08)}
+.track{position:relative;display:flex;justify-content:space-between;gap:4px;padding:0 2px}
+.track::before{content:"";position:absolute;left:12px;right:12px;top:15px;height:10px;border-radius:5px;background:var(--c)}
+.st{position:relative;flex:1 1 0;display:flex;flex-direction:column;align-items:center;text-decoration:none;text-align:center;padding-bottom:4px;border-radius:10px;min-height:44px}
+.st i{width:40px;height:40px;border-radius:50%;background:var(--bg);border:7px solid var(--c);flex:none;transition:transform .15s}
+.st b{font-size:14px;line-height:1.3;margin-top:6px;font-weight:700}
+.st em{font:500 11px/1.25 Figtree,sans-serif;color:var(--sub);font-style:normal}
+.st:hover i,.st:focus-visible i{transform:scale(1.12);background:var(--c)}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+@media(max-width:760px){.route{grid-template-columns:minmax(0,1fr);gap:10px}.st em{display:none}.st b{font-size:13px}}
+/* sections */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:16px;margin-top:22px}
+.card{background:var(--card);border-radius:16px;padding:20px;display:flex;flex-direction:column;gap:8px}
+.card p{margin:0}
+.card .go{margin-top:auto;font-weight:700;text-decoration:none;color:var(--c,var(--ink))}
+.pill{display:inline-block;border-radius:999px;padding:2px 10px;font-size:13px;font-weight:700;background:var(--c);color:#fff;text-decoration:none}
+.fieldhead{background:var(--c);color:#fff}
+.fieldhead .en,.fieldhead .lead,.fieldhead .crumb,.fieldhead .crumb a{color:#fff;opacity:.92}
+.crumb{font-size:14px;margin-bottom:14px;display:flex;gap:6px;flex-wrap:wrap}
+.q{font-size:clamp(18px,2.2vw,22px);font-weight:700;margin:16px 0 0}
+.q .en{color:inherit}
+.two{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(20px,4vw,48px)}
+@media(max-width:820px){.two{grid-template-columns:minmax(0,1fr)}}
+.topics{list-style:none;padding:0;margin:16px 0 0;display:grid;gap:8px}
+.topics li{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;border-bottom:1px solid var(--line);padding:8px 0}
+.topics li .soon{font-size:12px;color:var(--sub);border:1px solid var(--line);border-radius:999px;padding:1px 8px;white-space:nowrap}
+.box{border-left:6px solid var(--c);padding:4px 0 4px 18px;margin-top:18px}
+.box p{margin:8px 0 0}
+/* people */
+.ppl{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:16px;margin-top:20px}
+.pc{background:var(--card);border-radius:16px;padding:18px 20px;display:flex;flex-direction:column;gap:6px;border-top:6px solid var(--c)}
+.pc h3 .en{font-size:13px;margin-top:3px}
+.pc .meta{font-size:14px;color:var(--sub)}
+.pc .key{font-weight:700}
+.pc p{margin:0;font-size:15.5px}
+.pc .tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:4px}
+.scroll{display:flex;gap:8px;overflow-x:auto;padding:4px 0 10px;margin-top:18px}
+.scroll a,.scroll button{flex:none}
+.chip{font:inherit;font-size:14px;font-weight:700;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:999px;padding:10px 14px;min-height:44px;cursor:pointer;text-decoration:none;line-height:1.2}
+.chip span{font:500 11px Figtree,sans-serif;color:var(--sub);display:block}
+.search{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:20px}
+.search input{font:inherit;font-size:16px;padding:10px 14px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);min-height:44px;width:min(100%,420px)}
+.theme{margin-top:44px}
+.theme > p{color:var(--sub);margin:8px 0 0;max-width:46em}
+.count{font-family:Figtree,sans-serif;font-weight:800;font-size:clamp(40px,6vw,64px);line-height:1}
+.stats{display:flex;gap:32px;flex-wrap:wrap;margin-top:18px}
+.stats div{font-weight:700}
+.nextprev{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;margin-top:8px}
+.nextprev a{background:var(--card);border-radius:14px;padding:14px 18px;text-decoration:none;font-weight:700;min-height:44px}
+.nextprev a:last-child{text-align:right}
+.nextprev small{display:block;color:var(--sub);font-weight:500}
+.note{font-size:14px;color:var(--sub)}
+footer{border-top:1px solid var(--line);margin-top:40px}
+footer .wrap{padding-block:28px;display:flex;flex-wrap:wrap;gap:8px 24px;font-size:14px;color:var(--sub)}
+.empty{color:var(--sub);margin-top:20px}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="logo" href="#home" aria-label="トップへ">
+    <svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><path d="M4 26 L13 17 L21 17 L30 8" fill="none" stroke="#0a5cff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M4 9 L12 9 L22 26 L30 26" fill="none" stroke="#e6261f" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="17" cy="17" r="5" fill="#fff" stroke="#111418" stroke-width="3"/></svg>
+    <span>社会人のための学びの場<small>A Place to Learn for Working Adults</small></span>
+  </a>
+  <nav class="main" aria-label="メインメニュー">
+    <a href="#home" data-nav="home">目次<span>Contents</span></a>
+    <a href="#people" data-nav="people">人物と功績<span>People</span></a>
+  </nav>
+</div></header>
+<main id="app"><div class="wrap band"><h1>社会人のための学びの場<span class="en">A Place to Learn for Working Adults</span></h1><p class="lead">読み込み中です…</p></div></main>
+<footer><div class="wrap">
+  <span>社会人のための学びの場 · A Place to Learn for Working Adults</span>
+  <span>各ページは順次追加・更新していきます。Pages will be added step by step.</span>
+</div></footer>
+
+<script>
+{
+const FIELDS=[
+{id:'natural',ja:'自然科学',en:'Natural Sciences',q:['自然はどんな仕組みで動いているのか？','How does nature work?'],d:'観察・実験・数式を使って、自然界の決まりごとを明らかにする学問群です。ほかのすべての分野の土台になります。'},
+{id:'engineering',ja:'工学・技術',en:'Engineering & Technology',q:['どうすれば役立つものを作れるのか？','How can we build useful things?'],d:'自然科学の知識を使い、安全で便利なものや仕組みを設計し、作り、保つための学問群です。'},
+{id:'medicine',ja:'医学・保健',en:'Medicine & Health',q:['どうすれば健康を守り、病気を治せるのか？','How can we protect health and cure illness?'],d:'人の体と病気を理解し、予防・診断・治療・ケアにつなげる学問群です。'},
+{id:'agriculture',ja:'農学',en:'Agricultural Sciences',q:['食料と生き物の資源を、どう持続的に生かすか？','How can we use food and living resources sustainably?'],d:'農業・林業・水産業・動物の健康を通じて、食と環境を支える実学です。'},
+{id:'social',ja:'社会科学',en:'Social Sciences',q:['人や社会はどのように動くのか？','How do people and societies behave?'],d:'人々の行動や社会の制度を、データと理論で分析する学問群です。'},
+{id:'humanities',ja:'人文学・芸術',en:'Humanities & Arts',q:['人間は何を考え、何を表現してきたのか？','What have humans thought and expressed?'],d:'歴史・思想・言葉・作品を通じて、人間そのものを理解する学問群です。'}
+];
+/* 学問: topics は「日本語|English」。今後それぞれが個別ページになる予定 */
+const SUBJ=[
+{id:'math',f:'natural',ja:'数学',en:'Mathematics',d:'数・形・変化・確からしさを、論理だけで確かめる学問です。答えが正しいことを「証明」によって示すのが最大の特徴です。',t:['数と式|Numbers and Algebra','図形と幾何|Geometry','微分と積分|Calculus','確率と統計|Probability and Statistics','線形代数|Linear Algebra','論理と集合|Logic and Sets'],u:'データ分析、金利やコストの計算、筋道を立てた説明など、仕事で数字を扱うあらゆる場面の基礎になります。'},
+{id:'physics',f:'natural',ja:'物理学',en:'Physics',d:'物の動き、力、熱、光、電気、原子など、自然の最も基本的な法則を探る学問です。少ない法則で多くの現象を説明しようとします。',t:['力と運動|Force and Motion','熱とエネルギー|Heat and Energy','波と光|Waves and Light','電気と磁気|Electricity and Magnetism','相対性理論|Relativity','量子の世界|Quantum Physics'],u:'エネルギー問題、機械や電子機器の仕組み、科学ニュースを理解する力につながります。'},
+{id:'chemistry',f:'natural',ja:'化学',en:'Chemistry',d:'物質が何からできていて、どのように変化するのかを調べる学問です。原子と分子の組み合わせで、身の回りの物の性質を説明します。',t:['原子と元素|Atoms and Elements','周期表|The Periodic Table','化学反応|Chemical Reactions','酸と塩基|Acids and Bases','有機化学|Organic Chemistry','高分子と材料|Polymers and Materials'],u:'素材・食品・医薬品・環境対策など製造業の多くを支えます。薬品や洗剤を安全に扱う判断にも役立ちます。'},
+{id:'biology',f:'natural',ja:'生物学',en:'Biology',d:'生き物の体の仕組み、遺伝、進化、そして生き物どうしや環境との関係を探る学問です。',t:['細胞|Cells','遺伝とDNA|Genetics and DNA','進化|Evolution','生態系|Ecosystems','体の仕組み|Physiology','微生物|Microbiology'],u:'健康・食・環境のニュースを読み解く力や、バイオ産業を理解する土台になります。'},
+{id:'info-science',f:'natural',ja:'情報科学',en:'Information Science',d:'情報とは何か、計算とは何かを理論的に研究する学問です。アルゴリズム（計算の手順）や計算の限界を扱います。',t:['情報量とビット|Information and Bits','アルゴリズム|Algorithms','データ構造|Data Structures','計算理論|Theory of Computation','人工知能の基礎|Foundations of AI','暗号|Cryptography'],u:'AIやデジタル化を、使われる側ではなく使いこなす側として理解するための基礎です。'},
+{id:'mechanical',f:'engineering',ja:'機械工学',en:'Mechanical Engineering',d:'動く仕組みを設計する学問です。力・熱・流れ・材料の知識をもとに、エンジンやロボット、生産設備をつくります。',t:['材料力学|Strength of Materials','熱力学|Thermodynamics','流体力学|Fluid Mechanics','機械力学|Machine Dynamics','設計と製図|Design and Drafting','ロボット工学|Robotics'],u:'製造業の現場、設備の保全、自動車やロボット産業を理解するのに役立ちます。'},
+{id:'electrical',f:'engineering',ja:'電気・電子工学',en:'Electrical & Electronic Engineering',d:'電気をつくり、送り、使う技術と、電子回路・通信の技術を扱う学問です。',t:['電気回路|Electric Circuits','電磁気|Electromagnetism','発電と送電|Power Generation and Transmission','電子回路と半導体|Electronics and Semiconductors','通信|Telecommunications','制御|Control Engineering'],u:'電力・家電・半導体・通信インフラなど、現代生活の基盤を理解できます。'},
+{id:'architecture',f:'engineering',ja:'建築学',en:'Architecture',d:'人が安全・快適に過ごせる建物とまちをつくる学問です。構造の強さから環境、デザイン、歴史まで幅広く扱います。',t:['建築構造と耐震|Structures and Seismic Design','建築計画|Architectural Planning','建築環境と省エネ|Building Environment and Energy','建築史|History of Architecture','都市計画|Urban Planning','建築材料|Building Materials'],u:'住まい選び、防災、まちづくりへの参加などに直結します。'},
+{id:'info-eng',f:'engineering',ja:'情報工学',en:'Computer Engineering',d:'コンピュータとネットワークを使って、実際に動くシステムをつくる学問です。ソフトウェア、ハードウェア、インターネットを扱います。',t:['プログラミング|Programming','コンピュータの仕組み|Computer Architecture','ネットワークとインターネット|Networks and the Internet','データベース|Databases','ソフトウェア工学|Software Engineering','情報セキュリティ|Information Security'],u:'業務の自動化やDX、IT部門との協働、セキュリティ対策に欠かせません。'},
+{id:'medical',f:'medicine',ja:'医学',en:'Medicine',d:'人体の構造と働き、病気の原因と治療を研究する学問です。基礎医学・臨床医学・社会医学に分かれます。',t:['解剖学と生理学|Anatomy and Physiology','病理学|Pathology','感染症と免疫|Infection and Immunity','臨床医学|Clinical Medicine','公衆衛生|Public Health','予防医学|Preventive Medicine'],u:'自分や家族の健康管理、健康診断の結果の理解、職場の健康づくりに役立ちます。'},
+{id:'pharmacy',f:'medicine',ja:'薬学',en:'Pharmaceutical Sciences',d:'薬の発見・開発・作用と、安全な使い方を研究する学問です。化学と生物学を結びつけます。',t:['薬理学|Pharmacology','創薬化学|Medicinal Chemistry','薬物動態|Pharmacokinetics','天然物と生薬|Natural Products','医薬品の安全性|Drug Safety','臨床薬学|Clinical Pharmacy'],u:'薬の正しい飲み方や副作用の理解、製薬・ヘルスケア産業の理解に役立ちます。'},
+{id:'nursing',f:'medicine',ja:'看護学',en:'Nursing',d:'病気や障害のある人の生活を支え、回復と健康を助けるケアを研究し、実践する学問です。',t:['看護の基礎|Fundamentals of Nursing','成人・老年看護|Adult and Gerontological Nursing','小児・母性看護|Pediatric and Maternal Nursing','在宅看護|Home Care Nursing','精神看護|Psychiatric Nursing','看護管理|Nursing Management'],u:'家族の介護や看取り、高齢化社会での支え合いを考えるときに役立ちます。'},
+{id:'farming',f:'agriculture',ja:'農業',en:'Agronomy',d:'作物の育て方、土と肥料、品種改良、農業の経営を研究する学問です。',t:['作物学|Crop Science','土壌と肥料|Soil and Fertilizers','育種（品種改良）|Plant Breeding','植物の病気と害虫|Plant Pathology and Pests','農業経済|Agricultural Economics','スマート農業|Smart Agriculture'],u:'食料安全保障、家庭菜園、食品関連ビジネスの理解に役立ちます。'},
+{id:'forestry',f:'agriculture',ja:'林業',en:'Forestry',d:'森林を育て、木材を生かし、山の災害を防ぎ、環境を守る方法を研究する学問です。',t:['森林生態|Forest Ecology','造林と育林|Silviculture','木材の利用|Wood Science','治山と防災|Erosion and Disaster Control','森林と気候変動|Forests and Climate Change','森林政策|Forest Policy'],u:'国土の約3分の2が森林の日本で、防災・環境・木造建築を考える基礎になります。'},
+{id:'fisheries',f:'agriculture',ja:'水産',en:'Fisheries Science',d:'魚や海藻など水の生き物を、獲り、育て、加工し、資源として守る方法を研究する学問です。',t:['水産資源の管理|Fisheries Resource Management','増養殖|Aquaculture','海洋環境|Marine Environment','水産加工と食品|Seafood Processing','漁業経済|Fisheries Economics'],u:'魚食文化、水産資源の減少、養殖ビジネスのニュースを読み解く力になります。'},
+{id:'veterinary',f:'agriculture',ja:'獣医',en:'Veterinary Medicine',d:'動物の病気の診断・治療・予防と、動物から人にうつる病気の防止を研究する学問です。',t:['動物の解剖と生理|Animal Anatomy and Physiology','動物の感染症|Animal Infectious Diseases','小動物の診療|Small Animal Medicine','家畜の衛生|Livestock Health','人獣共通感染症|Zoonoses','食品衛生|Food Hygiene'],u:'ペットの健康、食の安全、「人・動物・環境の健康は一つ」というワンヘルス（One Health）の考え方の理解に役立ちます。'},
+{id:'economics',f:'social',ja:'経済学',en:'Economics',d:'限られた資源を人や社会がどう分け合うのかを研究する学問です。市場、お金、景気、政策を扱います。',t:['ミクロ経済学|Microeconomics','マクロ経済学|Macroeconomics','金融|Finance','財政と税|Public Finance and Taxation','国際経済|International Economics','行動経済学|Behavioral Economics'],u:'物価・金利・為替のニュース、家計や資産形成、事業の意思決定に直結します。'},
+{id:'law',f:'social',ja:'法学',en:'Law',d:'社会のルールである法の意味と働きを研究する学問です。争いの解決や、権利の守り方を学びます。',t:['憲法|Constitutional Law','民法（契約・家族）|Civil Law','刑法|Criminal Law','会社法・商法|Corporate and Commercial Law','労働法|Labor Law','国際法|International Law'],u:'契約、労働条件、相続、トラブル対応など、生活と仕事の身近な場面で役立ちます。'},
+{id:'politics',f:'social',ja:'政治学',en:'Political Science',d:'権力、政府、選挙、国際関係など、社会の意思決定の仕組みを研究する学問です。',t:['政治思想|Political Thought','民主主義と選挙|Democracy and Elections','行政学|Public Administration','地方自治|Local Government','国際政治|International Politics','公共政策|Public Policy'],u:'選挙や政策を自分で判断する力、組織での合意形成に役立ちます。'},
+{id:'education',f:'social',ja:'教育学',en:'Education',d:'人はどう学び、どう育つのか。よい教え方や学びの環境とは何かを研究する学問です。',t:['教育の歴史と思想|History and Philosophy of Education','学習の理論|Learning Theory','教育方法|Teaching Methods','生涯学習|Lifelong Learning','教育制度|Education Systems','教育評価|Educational Assessment'],u:'部下や後輩の育成、子育て、そして自分自身の学び直しに直接生かせます。'},
+{id:'psychology',f:'social',ja:'心理学',en:'Psychology',d:'心の働きと行動を、実験や観察によって科学的に研究する学問です。',t:['認知心理学|Cognitive Psychology','発達心理学|Developmental Psychology','社会心理学|Social Psychology','臨床心理学|Clinical Psychology','産業・組織心理学|Industrial and Organizational Psychology','意思決定の心理|Psychology of Decision Making'],u:'コミュニケーション、チーム運営、ストレスへの対処、判断の偏りへの気づきに役立ちます。'},
+{id:'history',f:'humanities',ja:'歴史学',en:'History',d:'史料を手がかりに過去の出来事を調べ、なぜそうなったのかを考える学問です。',t:['日本史|Japanese History','東洋史|Asian History','西洋史|Western History','史料の読み方|Working with Sources','経済史・社会史|Economic and Social History','現代史|Contemporary History'],u:'物事を長い時間軸で見る視点や、先例から学ぶ力が身につきます。'},
+{id:'philosophy',f:'humanities',ja:'哲学',en:'Philosophy',d:'「正しさとは」「知るとは」「よく生きるとは」など、根本的な問いを論理的に考え抜く学問です。',t:['古代ギリシア哲学|Ancient Greek Philosophy','東洋思想|Eastern Thought','近代哲学|Modern Philosophy','倫理学|Ethics','論理学|Logic','科学哲学|Philosophy of Science'],u:'前提を疑い、議論を整理する力や、AI倫理のような答えのない問題に向き合う力が育ちます。'},
+{id:'literature',f:'humanities',ja:'文学',en:'Literature',d:'物語・詩・劇などの作品を読み解き、人間の感情や社会のあり方を考える学問です。',t:['日本古典文学|Classical Japanese Literature','近代日本文学|Modern Japanese Literature','世界文学|World Literature','詩歌|Poetry','文学理論|Literary Theory','翻訳|Translation'],u:'他者への想像力、表現力、文章を読み書きする力を育てます。'},
+{id:'language',f:'humanities',ja:'言語',en:'Linguistics',d:'言葉の音・文字・文法・意味・変化を、科学的に研究する学問です。',t:['音声学|Phonetics','文法|Syntax','意味論|Semantics','社会言語学|Sociolinguistics','言語の歴史|Historical Linguistics','外国語の習得|Second Language Acquisition'],u:'外国語学習の効率化、伝わる文章づくり、AIによる言語処理の理解に役立ちます。'},
+{id:'art',f:'humanities',ja:'芸術',en:'Arts',d:'美術・音楽・デザインなどの作品と、その歴史・理論を研究する学問です。',t:['西洋美術史|Western Art History','日本美術史|Japanese Art History','音楽史|History of Music','デザイン|Design','美学|Aesthetics','鑑賞の方法|Art Appreciation'],u:'美術館や音楽の楽しみが深まり、デザインの考え方や創造性を仕事に生かせます。'}
+];
+const THEMES=[
+{id:'laws',ja:'数と自然の法則',en:'Numbers and the Laws of Nature',d:'証明と法則によって、数・形・宇宙の動きを説明できるようにした人々。'},
+{id:'matter',ja:'物質と生命の仕組み',en:'Matter and Life',d:'物質が何からできているか、生命がどう受け継がれ変化するかを明らかにした人々。'},
+{id:'power',ja:'動力・電気・通信',en:'Power, Electricity and Communication',d:'蒸気から電気、電波まで、社会を動かすエネルギーと通信の技術を切り開いた人々。'},
+{id:'computing',ja:'情報とコンピュータ',en:'Information and Computing',d:'計算と情報を理論化し、コンピュータとインターネットを形にした人々。'},
+{id:'health',ja:'病と闘う医学と薬',en:'Fighting Disease: Medicine and Drugs',d:'病気の原因を突き止め、予防法や治療薬を生み出した人々。'},
+{id:'care',ja:'命を支えるケア',en:'Care That Supports Life',d:'看護と人道支援の考え方と仕組みをつくった人々。'},
+{id:'food',ja:'食と自然資源',en:'Food and Natural Resources',d:'農業・林業・水産・動物の健康の分野で、食料と資源を持続的に生かす道を開いた人々。'},
+{id:'build',ja:'建築とまちづくり',en:'Architecture and Cities',d:'安全で美しい建物と空間のつくり方を示した人々。'},
+{id:'society',ja:'社会のルールと政治',en:'Law, Rights and Government',d:'法・権利・政治の仕組みを考え、近代社会の土台をつくった人々。'},
+{id:'economy',ja:'経済と仕事',en:'Economy and Business',d:'市場とお金の動きを理論化し、経済の仕組みを築いた人々。'},
+{id:'mind',ja:'学びと心',en:'Learning and the Mind',d:'人がどう学び、どう考え、どう感じるのかを探った人々。'},
+{id:'thought',ja:'思想と歴史',en:'Thought and History',d:'問い続けること、記録し検証することで、人間の考え方の基礎を築いた人々。'},
+{id:'expression',ja:'言葉と表現',en:'Language and Expression',d:'文字・言葉・文学・芸術によって、人間の心を表し伝えてきた人々。'}
+];
+/* 人物: b=並べ替え用の生年（紀元前は負）、y=生没年の表示、s=関係する学問、t=テーマ */
+const P=[
+{n:'エウクレイデス（ユークリッド）',o:'Euclid',b:-330,y:'生没年不詳（紀元前300年頃に活躍）',c:'古代ギリシア',s:['math'],t:'laws',k:'『原論』で幾何学を体系化',a:'アレクサンドリアで活躍。少数の定義と公理から多くの定理を証明で積み上げた『原論』を著し、2000年以上にわたって数学の教科書として使われました。'},
+{n:'関孝和',o:'Seki Takakazu',b:1642,y:'1642年頃–1708年',c:'日本',s:['math'],t:'laws',k:'和算の発展、行列式の考え方',a:'江戸時代の和算家。文字を使って方程式を紙の上で扱う方法（傍書法）を整え、1683年には行列式の考え方を、ヨーロッパのライプニッツとほぼ同時期に示しました。'},
+{n:'ゴットフリート・ライプニッツ',o:'Gottfried Wilhelm Leibniz',b:1646,y:'1646–1716年',c:'ドイツ',s:['math','info-science'],t:'laws',k:'微分積分学、二進法',a:'ニュートンとは独立に微分積分学を発見し、1684年に発表。現在も使われる dx や ∫ の記号を考案しました。0と1で数を表す二進法の研究は、コンピュータの先駆けとなりました。'},
+{n:'カール・フリードリヒ・ガウス',o:'Carl Friedrich Gauss',b:1777,y:'1777–1855年',c:'ドイツ',s:['math','physics'],t:'laws',k:'整数論の体系化、正規分布',a:'18歳で正十七角形が定規とコンパスで作図できることを証明。1801年『数論研究』で整数論を体系化し、正規分布や最小二乗法など統計の基礎も築きました。「数学の王」と呼ばれます。'},
+{n:'ガリレオ・ガリレイ',o:'Galileo Galilei',b:1564,y:'1564–1642年',c:'イタリア',s:['physics'],t:'laws',k:'望遠鏡による観測、実験による科学',a:'自作の望遠鏡で木星の衛星や月の凹凸を観測（1610年）し、地動説を支持。物体の落下や振り子を実験と数学で調べ、近代科学の方法を切り開きました。'},
+{n:'アイザック・ニュートン',o:'Isaac Newton',b:1642,y:'1642–1727年',c:'イギリス',s:['physics','math'],t:'laws',k:'運動の三法則、万有引力の法則',a:'1687年『プリンキピア』で運動の三法則と万有引力の法則を示し、地上の物体と天体の動きを同じ法則で説明しました。微積分の発見、光の研究でも知られます。'},
+{n:'アルベルト・アインシュタイン',o:'Albert Einstein',b:1879,y:'1879–1955年',c:'ドイツ生まれ',s:['physics'],t:'laws',k:'相対性理論、光量子仮説',a:'1905年に特殊相対性理論と光量子仮説を発表し、1915〜16年に一般相対性理論を完成。時間と空間の考え方を根本から変えました。1921年ノーベル物理学賞（光電効果の理論）。'},
+{n:'湯川秀樹',o:'Hideki Yukawa',b:1907,y:'1907–1981年',c:'日本',s:['physics'],t:'laws',k:'中間子理論',a:'1935年、原子核の中で陽子と中性子を結びつける力を、未知の粒子「中間子」が仲立ちすると予言。のちに実際に発見され、1949年に日本人で初めてノーベル賞（物理学賞）を受けました。'},
+{n:'アントワーヌ・ラヴォアジエ',o:'Antoine Lavoisier',b:1743,y:'1743–1794年',c:'フランス',s:['chemistry'],t:'matter',k:'質量保存の法則、燃焼の理論',a:'精密な重さの測定で、化学反応の前後で物質の質量の合計は変わらないこと（質量保存の法則）を示しました。燃焼が酸素との結びつきであることを明らかにし、「近代化学の父」と呼ばれます。'},
+{n:'ドミトリ・メンデレーエフ',o:'Dmitri Mendeleev',b:1834,y:'1834–1907年',c:'ロシア',s:['chemistry'],t:'matter',k:'元素の周期表',a:'1869年、元素を原子の重さの順に並べると性質が周期的にくり返すことに気づき、周期表を発表。空欄に入る未発見の元素の性質まで予言し、のちに的中しました。'},
+{n:'マリ・キュリー',o:'Marie Curie',b:1867,y:'1867–1934年',c:'ポーランド生まれ、フランス',s:['chemistry','physics'],t:'matter',k:'放射能の研究、ポロニウムとラジウムの発見',a:'夫ピエールと共に放射能を研究し、1898年にポロニウムとラジウムを発見。1903年ノーベル物理学賞、1911年ノーベル化学賞と、2つの分野で受賞しました。'},
+{n:'チャールズ・ダーウィン',o:'Charles Darwin',b:1809,y:'1809–1882年',c:'イギリス',s:['biology'],t:'matter',k:'自然選択による進化論',a:'ビーグル号での航海（1831〜36年）の観察をもとに、1859年『種の起源』を出版。生物は自然選択によって長い時間をかけて変化する（進化する）と説きました。'},
+{n:'グレゴール・メンデル',o:'Gregor Mendel',b:1822,y:'1822–1884年',c:'オーストリア帝国（現チェコ）',s:['biology','farming'],t:'matter',k:'遺伝の法則',a:'修道院の庭でエンドウの交配実験を重ね、1865年に遺伝の法則（メンデルの法則）を発表。当時は注目されませんでしたが、1900年に再発見され、遺伝学の出発点となりました。'},
+{n:'フランシス・クリック',o:'Francis Crick',b:1916,y:'1916–2004年',c:'イギリス',s:['biology'],t:'matter',k:'DNAの二重らせん構造',a:'1953年、ジェームズ・ワトソンと共にDNAの二重らせん構造を提唱（ロザリンド・フランクリンらのX線データが決め手）。遺伝情報の流れ「セントラルドグマ」も唱えました。1962年ノーベル生理学・医学賞。'},
+{n:'ジェームズ・ワット',o:'James Watt',b:1736,y:'1736–1819年',c:'イギリス（スコットランド）',s:['mechanical'],t:'power',k:'蒸気機関の改良',a:'1769年、蒸気を別の容器で冷やす「分離凝縮器」の特許を取り、蒸気機関の燃料効率を大きく高めました。工場の動力として産業革命を加速させ、仕事率の単位「ワット」に名を残します。'},
+{n:'サディ・カルノー',o:'Sadi Carnot',b:1796,y:'1796–1832年',c:'フランス',s:['mechanical','physics'],t:'power',k:'熱機関の理論（カルノーサイクル）',a:'1824年『火の動力についての考察』で、熱機関が取り出せる仕事には温度差で決まる上限があることを理論的に示しました。熱力学第二法則の源流となった研究です。'},
+{n:'ルドルフ・ディーゼル',o:'Rudolf Diesel',b:1858,y:'1858–1913年',c:'ドイツ',s:['mechanical'],t:'power',k:'ディーゼルエンジン',a:'空気を強く圧縮して高温にし、燃料を自然に着火させる内燃機関を考案。1892年に特許を取り、1897年に実用機を完成させました。現在も船・トラック・発電機に広く使われています。'},
+{n:'豊田佐吉',o:'Sakichi Toyoda',b:1867,y:'1867–1930年',c:'日本',s:['mechanical'],t:'power',k:'自動織機、「自働化」の考え方',a:'1924年、糸が切れると自動で止まる仕組みを備えた「無停止杼換式豊田自動織機（G型）」を完成。異常を機械が自ら検知して止まる考えは、トヨタ生産方式の「自働化」に受け継がれました。'},
+{n:'マイケル・ファラデー',o:'Michael Faraday',b:1791,y:'1791–1867年',c:'イギリス',s:['electrical','physics','chemistry'],t:'power',k:'電磁誘導の発見',a:'1831年、磁石を動かすと電流が生まれる「電磁誘導」を発見し、発電機と変圧器の原理を示しました。正式な学校教育をほとんど受けずに一流の科学者となり、講演『ロウソクの科学』でも知られます。'},
+{n:'ジェームズ・クラーク・マクスウェル',o:'James Clerk Maxwell',b:1831,y:'1831–1879年',c:'イギリス（スコットランド）',s:['electrical','physics'],t:'power',k:'電磁気学の方程式、電磁波の予言',a:'電気と磁気の法則を方程式（マクスウェル方程式）にまとめ、光が電磁波であることを理論的に予言しました（1864年頃）。ラジオ・テレビ・携帯電話など無線通信の理論的な基礎です。'},
+{n:'トーマス・エジソン',o:'Thomas Edison',b:1847,y:'1847–1931年',c:'アメリカ',s:['electrical'],t:'power',k:'実用的な白熱電球、電力供給事業',a:'1879年に長時間光る実用的な白熱電球を開発し、1882年にはニューヨークで発電所から電気を送る事業を始めました。蓄音機なども発明し、生涯で1000件を超える米国特許を取りました。'},
+{n:'ニコラ・テスラ',o:'Nikola Tesla',b:1856,y:'1856–1943年',c:'オーストリア帝国（現クロアチア）生まれ、アメリカ',s:['electrical'],t:'power',k:'交流モーター、交流送電',a:'交流で動く誘導電動機を発明し（1888年に特許）、交流による発電・送電の実用化に導きました。今日の電力網の多くは交流方式です。磁束密度の単位「テスラ」に名を残します。'},
+{n:'八木秀次',o:'Hidetsugu Yagi',b:1886,y:'1886–1976年',c:'日本',s:['electrical'],t:'power',k:'八木・宇田アンテナ',a:'1926年、宇田新太郎と共に、特定の方向の電波を強く受信できる「八木・宇田アンテナ」を発表。テレビ放送の受信用アンテナとして世界中に普及しました。'},
+{n:'エイダ・ラブレス',o:'Ada Lovelace',b:1815,y:'1815–1852年',c:'イギリス',s:['info-science'],t:'computing',k:'世界初のプログラムとされる手順',a:'1843年、バベッジが設計した計算機「解析機関」の解説に、ベルヌーイ数を計算する手順を書き加えました。世界初のプログラムとされ、計算機が数以外の記号も扱えると見抜いていました。'},
+{n:'アラン・チューリング',o:'Alan Turing',b:1912,y:'1912–1954年',c:'イギリス',s:['info-science','math'],t:'computing',k:'チューリングマシン、計算の理論',a:'1936年、計算の手順を抽象化した「チューリングマシン」を考案し、機械で計算できることの限界を示しました。第二次世界大戦中は暗号解読に貢献し、1950年には機械の知能を問う「チューリング・テスト」を提案しました。'},
+{n:'クロード・シャノン',o:'Claude Shannon',b:1916,y:'1916–2001年',c:'アメリカ',s:['info-science','electrical'],t:'computing',k:'情報理論',a:'1948年の論文「通信の数学的理論」で、情報の量をビット（bit）で測る情報理論を確立。あらゆるデジタル通信やデータ圧縮の理論的な土台となりました。'},
+{n:'ジョン・フォン・ノイマン',o:'John von Neumann',b:1903,y:'1903–1957年',c:'ハンガリー生まれ、アメリカ',s:['info-science','info-eng','math'],t:'computing',k:'プログラム内蔵方式（ノイマン型）',a:'プログラムをデータと同じようにメモリに記憶して実行する方式を1945年の報告書で示し、現在のほとんどのコンピュータの基本設計となりました。ゲーム理論の創始者の一人でもあります。'},
+{n:'グレース・ホッパー',o:'Grace Hopper',b:1906,y:'1906–1992年',c:'アメリカ',s:['info-eng'],t:'computing',k:'コンパイラの先駆け、COBOL',a:'1952年、人に分かりやすい命令を機械語に翻訳するプログラム（コンパイラ）の先駆け「A-0」を開発。事務処理用のプログラミング言語COBOLの誕生にも大きく貢献しました。'},
+{n:'デニス・リッチー',o:'Dennis Ritchie',b:1941,y:'1941–2011年',c:'アメリカ',s:['info-eng'],t:'computing',k:'C言語、UNIX',a:'1972年頃にプログラミング言語Cを開発し、ケン・トンプソンと共にOS「UNIX」をつくりました。CとUNIXは現在のOSやインターネットのサーバーの土台です。1983年チューリング賞。'},
+{n:'ヴィントン・サーフ',o:'Vinton Cerf',b:1943,y:'1943年生まれ',c:'アメリカ',s:['info-eng'],t:'computing',k:'インターネットの通信規約 TCP/IP',a:'1974年、ロバート・カーンと共に、ネットワーク同士をつなぐ通信の決まりごと「TCP/IP」を設計。現在のインターネットの基本となり、「インターネットの父」の一人と呼ばれます。'},
+{n:'ティム・バーナーズ＝リー',o:'Tim Berners-Lee',b:1955,y:'1955年生まれ',c:'イギリス',s:['info-eng'],t:'computing',k:'World Wide Web（WWW）',a:'1989年、欧州原子核研究機構（CERN）で、文書同士をリンクでつなぐ「ワールド・ワイド・ウェブ」を提案し、1991年に公開。特許をとらず誰でも使えるようにしたことで、Webは世界中に広がりました。'},
+{n:'ヒポクラテス',o:'Hippocrates',b:-460,y:'紀元前460年頃–前370年頃',c:'古代ギリシア',s:['medical'],t:'health',k:'観察に基づく医学、医の倫理',a:'病気を神のたたりではなく自然の原因によるものと考え、患者の観察に基づく医学を唱えました。医師の倫理を説く「ヒポクラテスの誓い」に名を残し、「医学の父」と呼ばれます。'},
+{n:'杉田玄白',o:'Sugita Genpaku',b:1733,y:'1733–1817年',c:'日本',s:['medical'],t:'health',k:'『解体新書』の翻訳・刊行',a:'1774年、前野良沢らとオランダ語の解剖書を翻訳した『解体新書』を刊行。日本の近代医学と蘭学の出発点となりました。'},
+{n:'エドワード・ジェンナー',o:'Edward Jenner',b:1749,y:'1749–1823年',c:'イギリス',s:['medical'],t:'health',k:'種痘（ワクチンの始まり）',a:'1796年、牛痘を接種して天然痘を予防する「種痘」を実証し、ワクチンの始まりとなりました。天然痘は1980年に世界保健機関（WHO）が根絶を宣言しています。'},
+{n:'華岡青洲',o:'Hanaoka Seishu',b:1760,y:'1760–1835年',c:'日本',s:['medical','pharmacy'],t:'health',k:'全身麻酔による手術',a:'自ら開発した麻酔薬「通仙散」を使い、1804年に全身麻酔による乳がん手術に成功しました。記録に残る全身麻酔手術として世界でも最初期のものです。'},
+{n:'ルイ・パスツール',o:'Louis Pasteur',b:1822,y:'1822–1895年',c:'フランス',s:['medical','veterinary','chemistry'],t:'health',k:'微生物学、低温殺菌、ワクチン',a:'発酵や腐敗が微生物の働きによることを示し、生命の自然発生説を否定しました。低温殺菌法（パスチャライゼーション）を考案し、家畜の炭疽や狂犬病のワクチンを開発しました。'},
+{n:'ロベルト・コッホ',o:'Robert Koch',b:1843,y:'1843–1910年',c:'ドイツ',s:['medical'],t:'health',k:'結核菌・コレラ菌の発見',a:'1882年に結核菌、1883年にコレラ菌を発見。病原体と病気の関係を確かめる手順（コッホの原則）を示し、細菌学を確立しました。1905年ノーベル生理学・医学賞。'},
+{n:'北里柴三郎',o:'Kitasato Shibasaburo',b:1853,y:'1853–1931年',c:'日本',s:['medical'],t:'health',k:'破傷風菌の純粋培養、血清療法',a:'1889年に破傷風菌の純粋培養に成功し、翌1890年にベーリングと共に血清療法を開発。1894年には香港でペスト菌を発見しました。伝染病研究所を設立し、日本の医学研究を育てました。'},
+{n:'パウル・エールリヒ',o:'Paul Ehrlich',b:1854,y:'1854–1915年',c:'ドイツ',s:['pharmacy','medical'],t:'health',k:'化学療法、梅毒治療薬サルバルサン',a:'病原体だけを狙い撃ちする薬「魔法の弾丸」という考えで、化学療法の基礎を築きました。1910年、秦佐八郎と共に梅毒の治療薬サルバルサンを発表。1908年ノーベル生理学・医学賞（免疫の研究）。'},
+{n:'高峰譲吉',o:'Takamine Jokichi',b:1854,y:'1854–1922年',c:'日本',s:['pharmacy','chemistry'],t:'health',k:'アドレナリンの結晶化、タカジアスターゼ',a:'1894年に消化薬タカジアスターゼを開発。1900年には上中啓三と共に、副腎からホルモンのアドレナリンを世界で初めて結晶として取り出しました。'},
+{n:'秦佐八郎',o:'Hata Sahachiro',b:1873,y:'1873–1938年',c:'日本',s:['pharmacy'],t:'health',k:'サルバルサン（606号）の効果の実証',a:'エールリヒの研究所で、606番目に合成された化合物が梅毒に効くことを動物実験で確かめ、治療薬サルバルサンの開発に決定的な役割を果たしました。'},
+{n:'アレクサンダー・フレミング',o:'Alexander Fleming',b:1881,y:'1881–1955年',c:'イギリス（スコットランド）',s:['pharmacy','medical'],t:'health',k:'ペニシリンの発見',a:'1928年、アオカビがつくる物質が細菌の増殖を止めることを発見し、ペニシリンと名付けました。のちにフローリーとチェーンが薬として実用化し、1945年に3人でノーベル生理学・医学賞を受けました。'},
+{n:'大村智',o:'Satoshi Omura',b:1935,y:'1935年生まれ',c:'日本',s:['pharmacy'],t:'health',k:'寄生虫薬イベルメクチンのもとになる物質の発見',a:'静岡県で採取した土の中の微生物がつくる物質（エバーメクチン）を発見し、寄生虫薬イベルメクチンが生まれました。熱帯の感染症から多くの人を救い、2015年ノーベル生理学・医学賞。'},
+{n:'フローレンス・ナイチンゲール',o:'Florence Nightingale',b:1820,y:'1820–1910年',c:'イギリス',s:['nursing'],t:'care',k:'近代看護の確立、統計による改革',a:'クリミア戦争の野戦病院で衛生を改善し、死亡率を大きく下げました。統計をグラフで示して改革を訴え、1860年に看護学校を開いて近代看護の基礎を築きました。'},
+{n:'アンリ・デュナン',o:'Henry Dunant',b:1828,y:'1828–1910年',c:'スイス',s:['nursing','medical'],t:'care',k:'赤十字の創設',a:'1859年のソルフェリーノの戦いの惨状を見て、敵味方なく負傷者を救う組織を提案。1863年の赤十字国際委員会の創設につながり、1901年に第1回ノーベル平和賞を受けました。'},
+{n:'ヴァージニア・ヘンダーソン',o:'Virginia Henderson',b:1897,y:'1897–1996年',c:'アメリカ',s:['nursing'],t:'care',k:'看護の定義と14の基本的欲求',a:'看護の役割を「その人が自分でできるようになるまで日常生活を助けること」と定義。『看護の基本となるもの』（1960年）で14の基本的欲求を示し、世界の看護教育に影響を与えました。'},
+{n:'宮崎安貞',o:'Miyazaki Yasusada',b:1623,y:'1623–1697年',c:'日本',s:['farming'],t:'food',k:'日本初の体系的な農書『農業全書』',a:'長年にわたり各地の農村を歩いて農業技術を調べ、1697年に日本で最初の体系的な農書『農業全書』を著しました。江戸時代を通じて広く読まれました。'},
+{n:'フリッツ・ハーバー',o:'Fritz Haber',b:1868,y:'1868–1934年',c:'ドイツ',s:['farming','chemistry'],t:'food',k:'アンモニア合成（化学肥料の大量生産）',a:'1909年、空気中の窒素からアンモニアを合成する方法を開発。ボッシュが工業化し（ハーバー・ボッシュ法）、化学肥料の大量生産で世界の食料増産を支えました。1918年ノーベル化学賞。一方で毒ガス兵器の開発を主導した負の面もあります。'},
+{n:'鈴木梅太郎',o:'Suzuki Umetaro',b:1874,y:'1874–1943年',c:'日本',s:['farming','pharmacy'],t:'food',k:'オリザニン（ビタミンB1）の発見',a:'1910年、米ぬかから脚気を防ぐ成分を発見し、のちにオリザニンと名付けました（現在のビタミンB1）。栄養素としてのビタミン研究の先駆けとなりました。'},
+{n:'稲塚権次郎',o:'Inazuka Gonjiro',b:1897,y:'1897–1988年',c:'日本',s:['farming'],t:'food',k:'小麦「農林10号」の育成',a:'岩手県の農事試験場で、背が低く倒れにくい小麦「農林10号」を育成（1935年）。その性質はのちに「緑の革命」の高収量品種に受け継がれました。'},
+{n:'ノーマン・ボーローグ',o:'Norman Borlaug',b:1914,y:'1914–2009年',c:'アメリカ',s:['farming'],t:'food',k:'「緑の革命」',a:'メキシコなどで、病気に強く収量の多い背の低い小麦を開発・普及させ、「緑の革命」を主導。食料不足から多くの人を救ったとして、1970年にノーベル平和賞を受けました。'},
+{n:'ハンス・カール・フォン・カルロヴィッツ',o:'Hans Carl von Carlowitz',b:1645,y:'1645–1714年',c:'ドイツ',s:['forestry'],t:'food',k:'「持続可能性」の考え方',a:'1713年の著書『林業経済論』で、伐る量を森林が育つ量に合わせるべきだと説きました。今日の「持続可能性（サステナビリティ）」という考え方の源流とされます。'},
+{n:'本多静六',o:'Honda Seiroku',b:1866,y:'1866–1952年',c:'日本',s:['forestry','architecture'],t:'food',k:'日本の林学と公園づくり',a:'ドイツで林学を学び、日本初の林学博士となりました。日比谷公園の設計や明治神宮の森の計画に関わり、全国の公園づくりや水源林の整備を進めました。'},
+{n:'ワンガリ・マータイ',o:'Wangari Maathai',b:1940,y:'1940–2011年',c:'ケニア',s:['forestry'],t:'food',k:'グリーンベルト運動',a:'1977年、ケニアで女性たちと木を植える「グリーンベルト運動」を始め、数千万本の植樹を進めました。2004年、アフリカの女性として初めてノーベル平和賞。日本語の「もったいない」を世界に広めたことでも知られます。'},
+{n:'御木本幸吉',o:'Mikimoto Kokichi',b:1858,y:'1858–1954年',c:'日本',s:['fisheries'],t:'food',k:'真珠の養殖',a:'1893年に半円真珠の養殖に成功。のちに真円真珠の養殖を実用化し、日本の真珠産業を世界に広げました。'},
+{n:'ヨハン・ヨルト',o:'Johan Hjort',b:1869,y:'1869–1948年',c:'ノルウェー',s:['fisheries'],t:'food',k:'水産資源の変動の研究',a:'1914年、魚の資源量が年によって大きく変わる原因を、生まれた年ごとの稚魚の生き残りの差に求めました。水産資源学の基礎となった研究です。'},
+{n:'キャスリーン・ドリュー＝ベイカー',o:'Kathleen Drew-Baker',b:1901,y:'1901–1957年',c:'イギリス',s:['fisheries','biology'],t:'food',k:'海苔の生活史の解明',a:'1949年、アマノリ（海苔）が貝殻の中で育つ時期をもつことを発見。これを手がかりに日本で人工的に種付けする方法が確立し、海苔の養殖が安定しました。「海苔の母」と呼ばれます。'},
+{n:'レイチェル・カーソン',o:'Rachel Carson',b:1907,y:'1907–1964年',c:'アメリカ',s:['fisheries','biology'],t:'food',k:'『沈黙の春』',a:'米国の魚類・野生生物局で働いた海洋生物学者。1962年『沈黙の春』で、農薬（DDTなど）が生態系に与える害を訴え、世界的な環境保護運動のきっかけをつくりました。'},
+{n:'クロード・ブルジェラ',o:'Claude Bourgelat',b:1712,y:'1712–1779年',c:'フランス',s:['veterinary'],t:'food',k:'世界初の獣医学校',a:'1761年、フランスのリヨンに世界で初めての獣医学校を創設。家畜の伝染病に科学的に対処する獣医学の出発点をつくりました。'},
+{n:'フリードリヒ・レフラー',o:'Friedrich Loeffler',b:1852,y:'1852–1915年',c:'ドイツ',s:['veterinary'],t:'food',k:'動物のウイルスの発見',a:'1898年、パウル・フロッシュと共に、牛などの口蹄疫の病原体が細菌ろ過器を通り抜けるほど小さいことを示し、動物のウイルスを初めて明らかにしました。'},
+{n:'セオボルド・スミス',o:'Theobald Smith',b:1859,y:'1859–1934年',c:'アメリカ',s:['veterinary'],t:'food',k:'ダニによる病気の媒介の証明',a:'1893年、牛のテキサス熱がダニによって運ばれることを証明。節足動物が病気を媒介することを示した先駆的な研究で、のちのマラリアなどの研究に道を開きました。'},
+{n:'ウィトルウィウス',o:'Vitruvius',b:-80,y:'生没年不詳（紀元前1世紀）',c:'古代ローマ',s:['architecture'],t:'build',k:'最古の建築理論書『建築について』',a:'現存する最古の建築理論書『建築について（建築十書）』を著し、建築には「強さ・用（使いやすさ）・美」が必要だと説きました。'},
+{n:'フィリッポ・ブルネレスキ',o:'Filippo Brunelleschi',b:1377,y:'1377–1446年',c:'イタリア',s:['architecture','art'],t:'build',k:'フィレンツェ大聖堂のドーム、線遠近法',a:'足場を最小限にする独自の工法で、フィレンツェ大聖堂の巨大なドームを完成させました（1436年）。絵画で奥行きを表す線遠近法を初めて理論的に示した人物ともされます。'},
+{n:'ル・コルビュジエ',o:'Le Corbusier',b:1887,y:'1887–1965年',c:'スイス生まれ、フランス',s:['architecture'],t:'build',k:'近代建築の五原則',a:'1926年に「近代建築の五原則」（ピロティ、屋上庭園、自由な平面、水平連続窓、自由な立面）を提唱し、近代建築を広めました。東京・上野の国立西洋美術館を含む作品群が世界遺産です。'},
+{n:'丹下健三',o:'Kenzo Tange',b:1913,y:'1913–2005年',c:'日本',s:['architecture'],t:'build',k:'国立代々木競技場、広島平和記念資料館',a:'広島平和記念資料館（1955年）や、1964年東京オリンピックの国立代々木競技場を設計し、日本の伝統と近代技術を融合させました。1987年、日本人で初めてプリツカー賞を受賞。'},
+{n:'フーゴー・グロティウス',o:'Hugo Grotius',b:1583,y:'1583–1645年',c:'オランダ',s:['law'],t:'society',k:'国際法の基礎',a:'1625年『戦争と平和の法』で、国家どうしの間にも守るべき法があると論じました。「国際法の父」と呼ばれ、海はすべての国に開かれているとする『海洋自由論』も著しました。'},
+{n:'ニッコロ・マキャヴェッリ',o:'Niccolò Machiavelli',b:1469,y:'1469–1527年',c:'イタリア（フィレンツェ）',s:['politics'],t:'society',k:'『君主論』',a:'外交官としての経験から『君主論』（1513年頃執筆）を著し、政治を宗教や道徳から切り離して、現実の権力のあり方として分析しました。近代政治学の祖とされます。'},
+{n:'ジョン・ロック',o:'John Locke',b:1632,y:'1632–1704年',c:'イギリス',s:['politics','philosophy'],t:'society',k:'自然権と社会契約、抵抗権',a:'1690年『統治二論』で、人は生まれながらに生命・自由・財産の権利をもち、政府はそれを守るために人々の同意でつくられると説きました。アメリカ独立宣言に影響を与えました。'},
+{n:'モンテスキュー',o:'Montesquieu',b:1689,y:'1689–1755年',c:'フランス',s:['law','politics'],t:'society',k:'三権分立',a:'1748年『法の精神』で、権力を立法・行政・司法に分けて互いに抑制させる「三権分立」を説きました。アメリカ合衆国憲法をはじめ、各国の統治の仕組みに影響しています。'},
+{n:'ジャン＝ジャック・ルソー',o:'Jean-Jacques Rousseau',b:1712,y:'1712–1778年',c:'ジュネーヴ生まれ、フランス',s:['politics','education'],t:'society',k:'『社会契約論』、人民主権',a:'1762年『社会契約論』で、主権は人民にあり、人民全体の意思（一般意志）に基づいて政治が行われるべきだと説き、フランス革命に影響を与えました。同年、教育論『エミール』も著しました。'},
+{n:'チェーザレ・ベッカリーア',o:'Cesare Beccaria',b:1738,y:'1738–1794年',c:'イタリア',s:['law'],t:'society',k:'『犯罪と刑罰』',a:'1764年『犯罪と刑罰』で拷問や死刑を批判し、刑罰は法律であらかじめ定め、罪に見合ったものであるべきだと主張。近代刑法の考え方の基礎となりました。'},
+{n:'梅謙次郎',o:'Ume Kenjiro',b:1860,y:'1860–1910年',c:'日本',s:['law'],t:'society',k:'日本の民法の起草',a:'穂積陳重・富井政章と共に日本の民法を起草しました（1896年・1898年公布）。法政大学の前身・和仏法律学校の校長も務め、日本の近代法の土台づくりに尽くしました。'},
+{n:'吉野作造',o:'Yoshino Sakuzo',b:1878,y:'1878–1933年',c:'日本',s:['politics'],t:'society',k:'民本主義',a:'1916年の論文で「民本主義」を唱え、政治は民衆の利益と意向に基づいて行われるべきだとして、普通選挙と政党内閣を主張。大正デモクラシーを理論面で支えました。'},
+{n:'アダム・スミス',o:'Adam Smith',b:1723,y:'1723–1790年',c:'イギリス（スコットランド）',s:['economics'],t:'economy',k:'『国富論』、分業と市場',a:'1776年『国富論』で、分業が生産性を高めること、人々が自分の利益を追う市場の働きが社会全体を豊かにしうることを示し、経済学の出発点となりました。'},
+{n:'デヴィッド・リカード',o:'David Ricardo',b:1772,y:'1772–1823年',c:'イギリス',s:['economics'],t:'economy',k:'比較優位の理論',a:'1817年『経済学および課税の原理』で「比較優位」の理論を示しました。各国が相対的に得意なものをつくって交換すれば双方が得をするという考えは、自由貿易の理論的な根拠です。'},
+{n:'渋沢栄一',o:'Shibusawa Eiichi',b:1840,y:'1840–1931年',c:'日本',s:['economics'],t:'economy',k:'近代日本の企業と銀行の創設',a:'1873年に第一国立銀行を設立し、生涯に約500の企業の設立・運営に関わりました。道徳と経済の両立を説いた『論語と算盤』を著し、2024年から一万円札の肖像になっています。'},
+{n:'ジョン・メイナード・ケインズ',o:'John Maynard Keynes',b:1883,y:'1883–1946年',c:'イギリス',s:['economics'],t:'economy',k:'有効需要の理論',a:'1936年『雇用・利子および貨幣の一般理論』で、不況の原因を社会全体の需要の不足に求め、政府が財政支出などで需要を補う政策を理論づけました。'},
+{n:'ダニエル・カーネマン',o:'Daniel Kahneman',b:1934,y:'1934–2024年',c:'イスラエル、アメリカ',s:['psychology','economics'],t:'economy',k:'プロスペクト理論、行動経済学',a:'エイモス・トヴェルスキーと共に、人は損失を同じ額の利益より重く感じるなど、判断に一定の偏りがあることを示しました（プロスペクト理論、1979年）。2002年ノーベル経済学賞。'},
+{n:'コメニウス',o:'John Amos Comenius',b:1592,y:'1592–1670年',c:'モラヴィア（現チェコ）',s:['education'],t:'mind',k:'『大教授学』、世界初の絵入り教科書',a:'「すべての人にすべての事柄を」教えることを目指し、『大教授学』で学校教育の体系を示しました。1658年には、絵と言葉を組み合わせた世界初の絵入り教科書『世界図絵』を刊行しました。'},
+{n:'ヨハン・ハインリヒ・ペスタロッチ',o:'Johann Heinrich Pestalozzi',b:1746,y:'1746–1827年',c:'スイス',s:['education'],t:'mind',k:'直観教授、民衆教育',a:'孤児や貧しい子どもの教育に生涯をささげました。言葉だけでなく実物や体験を通じて学ぶ「直観教授」を唱え、近代の初等教育に大きな影響を与えました。'},
+{n:'福沢諭吉',o:'Fukuzawa Yukichi',b:1835,y:'1835–1901年',c:'日本',s:['education'],t:'mind',k:'『学問のすゝめ』、慶應義塾',a:'1858年に蘭学塾を開き（のちの慶應義塾）、『学問のすゝめ』（1872〜76年）で、身分ではなく学問によって人は自立できると説きました。'},
+{n:'ジョン・デューイ',o:'John Dewey',b:1859,y:'1859–1952年',c:'アメリカ',s:['education','philosophy'],t:'mind',k:'経験による学び',a:'人は経験を通じて学ぶと考え、シカゴ大学に実験学校を開きました（1896年）。『学校と社会』（1899年）などで、問題解決と体験を中心にした教育を唱えました。'},
+{n:'マリア・モンテッソーリ',o:'Maria Montessori',b:1870,y:'1870–1952年',c:'イタリア',s:['education'],t:'mind',k:'モンテッソーリ教育',a:'イタリアで最初期の女性医師の一人。1907年、ローマに「子どもの家」を開き、子どもが自ら選んだ活動に集中する中で育つ力を引き出す教育法を確立しました。'},
+{n:'ヴィルヘルム・ヴント',o:'Wilhelm Wundt',b:1832,y:'1832–1920年',c:'ドイツ',s:['psychology'],t:'mind',k:'世界初の心理学実験室',a:'1879年、ライプツィヒ大学に世界初の心理学実験室を開き、心を実験で研究する科学としての心理学を始めました。「心理学の父」と呼ばれます。'},
+{n:'イワン・パブロフ',o:'Ivan Pavlov',b:1849,y:'1849–1936年',c:'ロシア',s:['psychology','medical'],t:'mind',k:'条件反射',a:'犬の消化の研究中に、本来関係のない刺激（特定の音など）でも唾液が出るようになる「条件反射」を発見し、学習の研究の土台を築きました。1904年ノーベル生理学・医学賞（消化の研究）。'},
+{n:'ジークムント・フロイト',o:'Sigmund Freud',b:1856,y:'1856–1939年',c:'オーストリア',s:['psychology'],t:'mind',k:'精神分析、無意識',a:'患者の話を聴く「精神分析」を創始し、人の行動は本人が気づかない無意識に大きく影響されると唱えました。1900年『夢判断』を出版し、心理療法や文化に広く影響を与えました。'},
+{n:'ジャン・ピアジェ',o:'Jean Piaget',b:1896,y:'1896–1980年',c:'スイス',s:['psychology','education'],t:'mind',k:'認知発達の段階理論',a:'子どもの考え方を丹念に観察し、考える力が段階を追って発達するという理論を示しました。子どもは自ら知識を組み立てていくという考えは、教育に大きな影響を与えました。'},
+{n:'孔子',o:'Confucius',b:-551,y:'紀元前551年頃–前479年',c:'中国（春秋時代の魯）',s:['philosophy','education'],t:'thought',k:'儒学、『論語』',a:'思いやり（仁）と礼儀（礼）を重んじ、学ぶことで人格を高める道を説きました。弟子たちがまとめた『論語』は、日本を含む東アジアの倫理観に大きな影響を与えました。'},
+{n:'ソクラテス',o:'Socrates',b:-470,y:'紀元前470年頃–前399年',c:'古代ギリシア（アテネ）',s:['philosophy'],t:'thought',k:'問答法、「無知の知」',a:'対話を通じて相手に自分の無知を自覚させる「問答法」で、「よく生きるとは何か」を問い続けました。著作は残さず、弟子プラトンの著作を通じて思想が伝えられています。'},
+{n:'アリストテレス',o:'Aristotle',b:-384,y:'紀元前384–前322年',c:'古代ギリシア',s:['philosophy','politics','biology'],t:'thought',k:'学問の体系化、論理学',a:'論理学、自然学、倫理学、政治学など学問を体系的に分類し、多くの分野の出発点をつくりました。『政治学』では政治体制を比較・分類しています。「万学の祖」と呼ばれます。'},
+{n:'ルネ・デカルト',o:'René Descartes',b:1596,y:'1596–1650年',c:'フランス',s:['philosophy','math'],t:'thought',k:'「我思う、ゆえに我あり」、座標幾何',a:'1637年『方法序説』で、すべてを疑ったうえで「我思う、ゆえに我あり」を確実な出発点としました。同書の付録で、図形を座標と式で表す考え方（解析幾何学）を示しました。'},
+{n:'イマヌエル・カント',o:'Immanuel Kant',b:1724,y:'1724–1804年',c:'プロイセン（ドイツ）',s:['philosophy'],t:'thought',k:'『純粋理性批判』、人格の尊重',a:'1781年『純粋理性批判』で、人間が何をどこまで知ることができるかを明らかにしようとしました。道徳では、人を単なる手段ではなく目的として扱うべきだと説きました。'},
+{n:'ヘロドトス',o:'Herodotus',b:-484,y:'紀元前484年頃–前425年頃',c:'古代ギリシア',s:['history'],t:'thought',k:'『歴史』、「歴史の父」',a:'ペルシア戦争を中心に、各地を旅して集めた見聞を『歴史』にまとめました。出来事の原因を探って記録しようとした姿勢から「歴史の父」と呼ばれます。'},
+{n:'司馬遷',o:'Sima Qian',b:-145,y:'紀元前145年頃–前86年頃',c:'中国（前漢）',s:['history'],t:'thought',k:'『史記』、紀伝体',a:'伝説の時代から漢の武帝の時代までを、帝王の記録と人物の伝記を組み合わせる形式（紀伝体）で記した『史記』を完成させました。この形式は東アジアの歴史書の手本となりました。'},
+{n:'イブン・ハルドゥーン',o:'Ibn Khaldun',b:1332,y:'1332–1406年',c:'北アフリカ（チュニス生まれ）',s:['history'],t:'thought',k:'『歴史序説』',a:'王朝は人々の連帯意識（アサビーヤ）の強さによって興り、衰えると論じました。歴史を社会や経済の仕組みから説明しようとし、社会学の先駆者ともされます。'},
+{n:'レオポルト・フォン・ランケ',o:'Leopold von Ranke',b:1795,y:'1795–1886年',c:'ドイツ',s:['history'],t:'thought',k:'史料批判、近代歴史学',a:'公文書などの一次史料を厳しく吟味する「史料批判」によって、過去が「実際にどうであったか」を明らかにすることを歴史学の目標としました。ゼミナール形式で多くの歴史家を育てました。'},
+{n:'紫式部',o:'Murasaki Shikibu',b:973,y:'生没年不詳（10世紀後半–11世紀前半）',c:'日本',s:['literature'],t:'expression',k:'『源氏物語』',a:'平安時代中期、一条天皇の中宮彰子に仕えながら『源氏物語』を書きました。人の心の動きを細やかに描いた長編物語で、世界最古級の長編小説として各国語に翻訳されています。'},
+{n:'ウィリアム・シェイクスピア',o:'William Shakespeare',b:1564,y:'1564–1616年',c:'イギリス',s:['literature'],t:'expression',k:'『ハムレット』『ロミオとジュリエット』',a:'数多くの劇と詩を残し、人間の欲望や葛藤を豊かな言葉で描きました。英語そのものにも多くの言い回しを残しています。'},
+{n:'ヨハン・ヴォルフガング・フォン・ゲーテ',o:'Johann Wolfgang von Goethe',b:1749,y:'1749–1832年',c:'ドイツ',s:['literature'],t:'expression',k:'『ファウスト』、「世界文学」',a:'『若きウェルテルの悩み』（1774年）や『ファウスト』を著しました。政治家や自然研究者としても活動し、国を越えて読まれる「世界文学」という考え方を唱えました。'},
+{n:'夏目漱石',o:'Natsume Soseki',b:1867,y:'1867–1916年',c:'日本',s:['literature'],t:'expression',k:'近代日本文学',a:'『吾輩は猫である』（1905年）、『坊っちゃん』、『こころ』（1914年）などで、近代化する日本を生きる個人の悩みを描きました。今に通じる近代日本語の文章を形づくった作家の一人です。'},
+{n:'世宗（セジョン）',o:'King Sejong the Great',b:1397,y:'1397–1450年',c:'朝鮮王朝',s:['language'],t:'expression',k:'訓民正音（ハングル）',a:'朝鮮王朝の第4代国王。誰もが読み書きできるよう、学者たちと共に表音文字「訓民正音」（ハングル）をつくり、1446年に公布しました。発音するときの口の形をもとに文字を設計した点が特徴です。'},
+{n:'本居宣長',o:'Motoori Norinaga',b:1730,y:'1730–1801年',c:'日本',s:['language','literature'],t:'expression',k:'『古事記伝』、国語学の基礎',a:'約35年をかけて『古事記』を読み解いた注釈書『古事記伝』を完成。日本語の活用や仮名遣いの研究でも成果を挙げ、国学・国語学の基礎を築きました。'},
+{n:'ジャン＝フランソワ・シャンポリオン',o:'Jean-François Champollion',b:1790,y:'1790–1832年',c:'フランス',s:['language','history'],t:'expression',k:'ヒエログリフの解読',a:'ロゼッタ・ストーンなどを手がかりに、1822年に古代エジプトの象形文字（ヒエログリフ）の解読に成功。表意と表音の文字が組み合わさっていることを明らかにし、エジプト学を開きました。'},
+{n:'フェルディナン・ド・ソシュール',o:'Ferdinand de Saussure',b:1857,y:'1857–1913年',c:'スイス',s:['language'],t:'expression',k:'近代言語学',a:'言葉を、音と意味が結びついた記号の体系としてとらえ、近代言語学の基礎を築きました。死後、講義をもとに弟子たちが『一般言語学講義』（1916年）を刊行しました。'},
+{n:'レオナルド・ダ・ヴィンチ',o:'Leonardo da Vinci',b:1452,y:'1452–1519年',c:'イタリア',s:['art','architecture'],t:'expression',k:'『モナ・リザ』、芸術と科学の融合',a:'『モナ・リザ』『最後の晩餐』を描いた画家であり、人体解剖、飛行機械、水の流れなどを観察して膨大な手稿を残しました。芸術と科学を結びつけたルネサンスの「万能の人」です。'},
+{n:'葛飾北斎',o:'Katsushika Hokusai',b:1760,y:'1760–1849年',c:'日本',s:['art'],t:'expression',k:'『冨嶽三十六景』',a:'90歳近くまで描き続け、膨大な作品を残しました。『冨嶽三十六景』の「神奈川沖浪裏」は世界で最もよく知られる日本美術の一つで、西洋の画家たちにも影響を与えました。'},
+{n:'ルートヴィヒ・ヴァン・ベートーヴェン',o:'Ludwig van Beethoven',b:1770,y:'1770–1827年',c:'ドイツ',s:['art'],t:'expression',k:'交響曲第9番',a:'古典派の形式を受け継ぎながら強い感情表現を取り入れ、音楽をロマン派へと導きました。聴力を失いながらも、交響曲第9番（1824年初演）などの傑作を作曲しました。'},
+{n:'パブロ・ピカソ',o:'Pablo Picasso',b:1881,y:'1881–1973年',c:'スペイン',s:['art'],t:'expression',k:'キュビスム、『ゲルニカ』',a:'1907年の『アヴィニョンの娘たち』で、物を複数の視点から分解して描く「キュビスム」を切り開きました。スペイン内戦の空爆を描いた『ゲルニカ』（1937年）でも知られます。'}
+].sort((a,b)=>a.b-b.b);
+
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const F=id=>FIELDS.find(f=>f.id===id), S=id=>SUBJ.find(s=>s.id===id), T=id=>THEMES.find(t=>t.id===id);
+const col=fid=>`--c:var(--c-${fid})`;
+const pplOf=sid=>P.filter(p=>p.s.includes(sid));
+const subjOf=fid=>SUBJ.filter(s=>s.f===fid);
+const app=document.getElementById('app');
+
+const station=s=>`<a class="st" href="#${s.id}"><i></i><b>${esc(s.ja)}</b><em>${esc(s.en)}</em></a>`;
+const route=f=>`<div class="route" style="${col(f.id)}"><a class="name" href="#${f.id}">${esc(f.ja)}<span>${esc(f.en)}</span></a><div class="track">${subjOf(f.id).map(station).join('')}</div></div>`;
+const tag=sid=>{const s=S(sid);return `<a class="pill" style="${col(s.f)}" href="#${s.id}">${esc(s.ja)} <span style="font-weight:500;opacity:.85">${esc(s.en)}</span></a>`};
+const pcard=p=>{const f=S(p.s[0]).f;return `<article class="pc" style="${col(f)}" data-q="${esc((p.n+p.o+p.k+p.a+p.c+p.s.map(x=>S(x).ja+S(x).en).join('')).toLowerCase())}">
+<h3>${esc(p.n)}<span class="en">${esc(p.o)}</span></h3>
+<div class="meta">${esc(p.y)} · ${esc(p.c)}</div>
+<div class="key">${esc(p.k)}</div><p>${esc(p.a)}</p>
+<div class="tags">${p.s.map(tag).join('')}</div></article>`};
+const H=(ja,en,lv=2)=>`<h${lv}>${ja}<span class="en">${en}</span></h${lv}>`;
+
+function home(){
+  return `<section class="band"><div class="wrap hero">
+  <div>${H('社会人のための学びの場','A Place to Learn for Working Adults',1)}
+  <p class="lead">学問の世界を6本の路線に見立てた目次です。気になる駅（学問）を選ぶと、その学問の概要と、発見や理論で社会を前に進めた人物を紹介します。</p></div>
+  <div class="map" aria-label="目次 Contents">${FIELDS.map(route).join('')}</div>
+  </div></section>
+  <section class="band" style="background:var(--card)"><div class="wrap">
+  ${H('分野の一覧','Fields of Study')}
+  <div class="grid">${FIELDS.map(f=>`<div class="card" style="${col(f.id)}"><span class="pill" style="align-self:flex-start">${subjOf(f.id).length}学問 · ${subjOf(f.id).length} subjects</span>
+  ${H(esc(f.ja),esc(f.en),3)}<p>${esc(f.d)}</p><p class="note">${subjOf(f.id).map(s=>esc(s.ja)).join('・')}</p><a class="go" href="#${f.id}">この分野を見る · Explore →</a></div>`).join('')}</div>
+  </div></section>
+  <section class="band"><div class="wrap two">
+  <div>${H('テーマ別 人物と功績','People and Their Achievements by Theme')}
+  <p class="lead">新しい発見をした人、法則を証明した人、理論を打ち立てた人。分野を横断して、${THEMES.length}のテーマで紹介しています。</p>
+  <div class="stats"><div><div class="count">${P.length}</div>人物 · people</div><div><div class="count">${THEMES.length}</div>テーマ · themes</div></div>
+  <p style="margin-top:20px"><a class="chip" style="display:inline-block" href="#people">人物と功績のページへ<span>Go to People</span></a></p></div>
+  <div><ul class="topics">${THEMES.map(t=>`<li><span>${esc(t.ja)} <span class="en">${esc(t.en)}</span></span><span class="soon">${P.filter(p=>p.t===t.id).length}人</span></li>`).join('')}</ul></div>
+  </div></section>`;
+}
+function field(f){
+  const ss=subjOf(f.id);
+  return `<section class="band fieldhead" style="${col(f.id)}"><div class="wrap">
+  <div class="crumb"><a href="#home">目次 Contents</a><span>›</span><span>${esc(f.ja)}</span></div>
+  ${H(esc(f.ja),esc(f.en),1)}<p class="q">${esc(f.q[0])}<span class="en" style="display:block">${esc(f.q[1])}</span></p><p class="lead">${esc(f.d)}</p></div></section>
+  <section class="band"><div class="wrap"><div class="map">${route(f)}</div>
+  ${H('この分野の学問','Subjects in This Field')}
+  <div class="grid">${ss.map(s=>`<div class="card" style="${col(f.id)}">${H(esc(s.ja),esc(s.en),3)}<p>${esc(s.d)}</p>
+  <p class="note">主な人物 Key figures：${pplOf(s.id).slice(0,4).map(p=>esc(p.n)).join('、')}</p><a class="go" href="#${s.id}">くわしく見る · Read more →</a></div>`).join('')}</div>
+  </div></section>`;
+}
+function subject(s){
+  const f=F(s.f),line=subjOf(f.id),i=line.indexOf(s),prev=line[i-1],next=line[i+1];
+  return `<section class="band fieldhead" style="${col(f.id)}"><div class="wrap">
+  <div class="crumb"><a href="#home">目次 Contents</a><span>›</span><a href="#${f.id}">${esc(f.ja)} ${esc(f.en)}</a><span>›</span><span>${esc(s.ja)}</span></div>
+  ${H(esc(s.ja),esc(s.en),1)}<p class="lead">${esc(s.d)}</p></div></section>
+  <section class="band" style="${col(f.id)}"><div class="wrap two">
+  <div>${H('主なテーマ','Main Topics')}
+  <ul class="topics">${s.t.map(x=>{const [j,e]=x.split('|');return `<li><span>${esc(j)} <span class="en">${esc(e)}</span></span><span class="soon">準備中 · Coming soon</span></li>`}).join('')}</ul></div>
+  <div>${H('仕事や暮らしとのつながり','Connections to Work and Life')}<div class="box"><p>${esc(s.u)}</p></div>
+  <div style="margin-top:28px">${H('同じ路線の学問','Other Subjects on This Line',3)}<div class="map" style="margin-top:14px">${route(f)}</div></div></div>
+  </div></section>
+  <section class="band" style="background:var(--card);${col(f.id)}"><div class="wrap">
+  ${H('この学問を前に進めた人物','Key Figures and Their Achievements')}
+  <p class="lead">新しい発見、法則の証明、理論の確立などで、人類・社会・技術の発展に貢献した人々です。</p>
+  <div class="ppl" style="--card:var(--bg)">${pplOf(s.id).map(pcard).join('')}</div>
+  <div class="nextprev" style="margin-top:28px">${prev?`<a href="#${prev.id}"><small>← 前の駅 Previous</small>${esc(prev.ja)} ${esc(prev.en)}</a>`:'<span></span>'}${next?`<a href="#${next.id}"><small>次の駅 Next →</small>${esc(next.ja)} ${esc(next.en)}</a>`:`<a href="#${f.id}"><small>路線の終点 End of line →</small>${esc(f.ja)}の一覧へ</a>`}</div>
+  </div></section>`;
+}
+function people(){
+  return `<section class="band"><div class="wrap">
+  ${H('テーマ別 人物と功績','People and Their Achievements by Theme',1)}
+  <p class="lead">新しい発見をし、法則を証明し、理論を打ち立てて、人類・社会・技術の発展に貢献した人物を、分野を横断したテーマごとに生まれた年の順で紹介します。生没年は西暦で、古代の人物は「頃」としています。</p>
+  <div class="search"><label for="pq" class="en" style="font-size:15px">人物を探す · Search</label><input id="pq" type="search" placeholder="名前・学問・キーワード（例：ワクチン、Newton）" autocomplete="off"></div>
+  <nav class="scroll" aria-label="テーマ Themes">${THEMES.map(t=>`<button class="chip" data-go="th-${t.id}">${esc(t.ja)}<span>${esc(t.en)}</span></button>`).join('')}</nav>
+  ${THEMES.map(t=>`<section class="theme" id="th-${t.id}">${H(esc(t.ja),esc(t.en))}<p>${esc(t.d)}</p><div class="ppl">${P.filter(p=>p.t===t.id).map(pcard).join('')}</div></section>`).join('')}
+  <p class="empty" id="none" hidden>該当する人物が見つかりませんでした。No matching people.</p>
+  </div></section>`;
+}
+function render(){
+  const h=(location.hash||'').slice(1)||'home';
+  let html,nav='';
+  if(h==='people'){html=people();nav='people'}
+  else if(F(h))html=field(F(h));
+  else if(S(h))html=subject(S(h));
+  else {html=home();nav='home'}
+  app.innerHTML=html;
+  document.querySelectorAll('[data-nav]').forEach(a=>{if(a.dataset.nav===nav)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
+  const lbl=F(h)?F(h).ja:S(h)?S(h).ja:h==='people'?'人物と功績':'';
+  document.title=lbl?`${lbl} | 社会人のための学びの場`:'社会人のための学びの場';
+  window.scrollTo(0,0);
+  if(h==='people')bindPeople();
+}
+function bindPeople(){
+  const q=document.getElementById('pq'),none=document.getElementById('none');
+  document.querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click',()=>document.getElementById(b.dataset.go)?.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})));
+  q.addEventListener('input',()=>{
+    const v=q.value.trim().toLowerCase();let any=0;
+    document.querySelectorAll('.theme').forEach(sec=>{let n=0;sec.querySelectorAll('.pc').forEach(c=>{const ok=!v||c.dataset.q.includes(v);c.hidden=!ok;if(ok)n++});sec.hidden=!n;any+=n});
+    none.hidden=!!any;
+  });
+}
+addEventListener('hashchange',render);
+render();
+}
+</script>
+</body>
+</html>

@@ -100,6 +100,10 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(-
 footer{border-top:1px solid var(--line);margin-top:40px}
 footer .wrap{padding-block:28px;display:flex;flex-wrap:wrap;gap:8px 24px;font-size:14px;color:var(--sub)}
 .empty{color:var(--sub);margin-top:20px}
+.planets ol{list-style:none;padding:0;margin:20px 0 8px;display:grid;grid-template-columns:repeat(auto-fit,minmax(84px,1fr));gap:14px 8px;align-items:end}
+.planets li{display:flex;flex-direction:column;align-items:center;text-align:center;gap:2px;line-height:1.3}
+.planets i{border-radius:50%;margin-bottom:6px;box-shadow:inset -6px -5px 0 rgba(0,0,0,.18)}
+.planets b{font-size:17px}.planets small{font-size:13px;color:var(--sub)}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
@@ -134,7 +138,8 @@ const FIELDS=[
 const SUBJ=[
 {id:'math',f:'natural',ja:'数学',en:'Mathematics',d:'数・形・変化・確からしさを、論理だけで確かめる学問です。答えが正しいことを「証明」によって示すのが最大の特徴です。',t:['数と式|Numbers and Algebra','図形と幾何|Geometry','微分と積分|Calculus','確率と統計|Probability and Statistics','線形代数|Linear Algebra','論理と集合|Logic and Sets'],u:'データ分析、金利やコストの計算、筋道を立てた説明など、仕事で数字を扱うあらゆる場面の基礎になります。'},
 {id:'physics',f:'natural',ja:'物理学',en:'Physics',d:'物の動き、力、熱、光、電気、原子など、自然の最も基本的な法則を探る学問です。少ない法則で多くの現象を説明しようとします。',t:['力と運動|Force and Motion','熱とエネルギー|Heat and Energy','波と光|Waves and Light','電気と磁気|Electricity and Magnetism','相対性理論|Relativity','量子の世界|Quantum Physics'],u:'エネルギー問題、機械や電子機器の仕組み、科学ニュースを理解する力につながります。'},
-{id:'astronomy',f:'natural',ja:'天文学・宇宙科学',en:'Astronomy & Space Science',d:'星・惑星・銀河、そして宇宙全体の成り立ちと進化を、観測と物理法則によって研究する学問です。',t:['星座と星空の見方|Constellations and Stargazing','太陽系と惑星|The Solar System and Planets','恒星の一生|The Lives of Stars','銀河と宇宙の構造|Galaxies and Cosmic Structure','宇宙の始まりと膨張|The Big Bang and Cosmic Expansion','望遠鏡と観測技術|Telescopes and Observation','宇宙開発と探査|Space Exploration'],u:'暦や時刻、GPSなどの衛星技術、宇宙ビジネスのニュースの理解に役立ちます。夜空を見上げる楽しみも深まります。'},
+{id:'astronomy',f:'natural',ja:'天文学・宇宙科学',en:'Astronomy & Space Science',d:'星・惑星・銀河、そして宇宙全体の成り立ちと進化を、観測と物理法則によって研究する学問です。',t:['星座と星空の見方|Constellations and Stargazing','太陽系と惑星|The Solar System and Planets','恒星の一生|The Lives of Stars','銀河と宇宙の構造|Galaxies and Cosmic Structure','宇宙の始まりと膨張|The Big Bang and Cosmic Expansion','望遠鏡と観測技術|Telescopes and Observation','宇宙開発と探査|Space Exploration'],u:'暦や時刻、GPSなどの衛星技術、宇宙ビジネスのニュースの理解に役立ちます。夜空を見上げる楽しみも深まります。',
+hl:{ja:'太陽系の8つの惑星',en:'The Eight Planets of the Solar System',tp:'astro-solar',note:'太陽に近い順。丸の大きさは直径のおおよその比較（実際の比率ではありません）。',i:[['水星','Mercury',.38,'#9a9a9a','岩石惑星'],['金星','Venus',.95,'#e0b45a','岩石惑星'],['地球','Earth',1,'#2f7fd8','岩石惑星'],['火星','Mars',.53,'#c8522d','岩石惑星'],['木星','Jupiter',11.2,'#c99a6b','巨大ガス惑星'],['土星','Saturn',9.4,'#dcc27a','巨大ガス惑星'],['天王星','Uranus',4,'#7fd0d8','巨大氷惑星'],['海王星','Neptune',3.9,'#3f62d6','巨大氷惑星']]}},
 {id:'chemistry',f:'natural',ja:'化学',en:'Chemistry',d:'物質が何からできていて、どのように変化するのかを調べる学問です。原子と分子の組み合わせで、身の回りの物の性質を説明します。',t:['原子と元素|Atoms and Elements','周期表|The Periodic Table','化学反応|Chemical Reactions','酸と塩基|Acids and Bases','有機化学|Organic Chemistry','高分子と材料|Polymers and Materials'],u:'素材・食品・医薬品・環境対策など製造業の多くを支えます。薬品や洗剤を安全に扱う判断にも役立ちます。'},
 {id:'biology',f:'natural',ja:'生物学',en:'Biology',d:'生き物の体の仕組み、遺伝、進化、そして生き物どうしや環境との関係を探る学問です。',t:['細胞|Cells','遺伝とDNA|Genetics and DNA','進化|Evolution','生態系|Ecosystems','体の仕組み|Physiology','微生物|Microbiology','幹細胞と発生|Stem Cells and Development'],u:'健康・食・環境のニュースを読み解く力や、バイオ産業を理解する土台になります。'},
 {id:'earth-science',f:'natural',ja:'地球科学',en:'Earth Science',d:'地球の内部・大地・海・大気の仕組みと、地震・火山・気象などの自然現象を研究する学問です。',t:['地球の誕生と歴史|Origin and History of the Earth','地質学と岩石|Geology','プレートと地震・火山|Plate Tectonics, Earthquakes and Volcanoes','海洋学|Oceanography','気象学|Meteorology','気候と気候変動|Climate and Climate Change','自然災害と防災|Natural Hazards and Disaster Prevention'],u:'地震や豪雨などの災害への備え、天気予報や気候変動のニュースを正しく読み解く力になります。'},
@@ -486,11 +491,13 @@ function field(f){
   <p class="note">主な人物 Key figures：${pplOf(s.id).slice(0,4).map(p=>esc(p.n)).join('、')}</p><a class="go" href="#${s.id}">くわしく見る · Read more →</a></div>`).join('')}</div>
   </div></section>`;
 }
+const hlBlock=s=>s.hl?`<div class="planets">${H(esc(s.hl.ja),esc(s.hl.en),2)}<ol>${s.hl.i.map(([j,e,r,c,k])=>`<li><i style="width:${Math.round(14+Math.sqrt(r)*13)}px;height:${Math.round(14+Math.sqrt(r)*13)}px;background:${c}"></i><b>${esc(j)}</b><span class="en">${esc(e)}</span><small>${esc(k)}</small></li>`).join('')}</ol><p class="note">${esc(s.hl.note)}${s.hl.tp?` <a href="#${s.hl.tp}">くわしく見る · Read more →</a>`:''}</p></div>`:'';
 function subject(s){
   const f=F(s.f),line=subjOf(f.id),i=line.indexOf(s),prev=line[i-1],next=line[i+1];
   return `<section class="band fieldhead" style="${col(f.id)}"><div class="wrap">
   <div class="crumb"><a href="#home">目次 Contents</a><span>›</span><a href="#${f.id}">${esc(f.ja)} ${esc(f.en)}</a><span>›</span><span>${esc(s.ja)}</span></div>
   ${H(esc(s.ja),esc(s.en),1)}<p class="lead">${esc(s.d)}</p></div></section>
+  ${s.hl?`<section class="band"><div class="wrap">${hlBlock(s)}</div></section>`:''}
   <section class="band" style="${col(f.id)}"><div class="wrap two">
   <div>${H('主なテーマ','Main Topics')}
   <ul class="topics">${s.t.map(x=>{const [j,e]=x.split('|'),tp=TP(s.id,j);return tp?`<li><a href="#${tp.id}" style="font-weight:700">${esc(j)} <span class="en">${esc(e)}</span></a><a class="pill" href="#${tp.id}">読む · Read →</a></li>`:`<li><span>${esc(j)} <span class="en">${esc(e)}</span></span><span class="soon">準備中 · Coming soon</span></li>`}).join('')}</ul></div>
@@ -512,6 +519,7 @@ function topic(tp){
   return `<section class="band fieldhead" style="${col(f.id)}"><div class="wrap">
   <div class="crumb"><a href="#home">目次 Contents</a><span>›</span><a href="#${f.id}">${esc(f.ja)}</a><span>›</span><a href="#${s.id}">${esc(s.ja)} ${esc(s.en)}</a><span>›</span><span>${esc(tp.ja)}</span></div>
   ${H(esc(tp.ja),esc(en),1)}<p class="lead">${esc(tp.d)}</p></div></section>
+  ${s.hl&&s.hl.tp===tp.id?`<section class="band"><div class="wrap">${hlBlock({hl:{...s.hl,tp:''}})}</div></section>`:''}
   <section class="band" style="${col(f.id)}"><div class="wrap">
   ${H('キーワード','Key Concepts')}
   <div class="grid">${tp.c.map(([j,e,t])=>`<div class="card">${H(esc(j),esc(e),3)}<p>${esc(t)}</p></div>`).join('')}</div>

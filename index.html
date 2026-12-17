@@ -310,8 +310,61 @@ const P=[
 {n:'パブロ・ピカソ',o:'Pablo Picasso',b:1881,y:'1881–1973年',c:'スペイン',s:['art'],t:'expression',k:'キュビスム、『ゲルニカ』',a:'1907年の『アヴィニョンの娘たち』で、物を複数の視点から分解して描く「キュビスム」を切り開きました。スペイン内戦の空爆を描いた『ゲルニカ』（1937年）でも知られます。'}
 ].sort((a,b)=>a.b-b.b);
 
+/* 単元ページ: s=学問id、ja は SUBJ の t の日本語名と一致させる。c=キーワード[日本語,英語,説明]、ex=例題、p=関連人物（P の n） */
+const TOPICS=[
+{id:'math-algebra',s:'math',ja:'数と式',d:'数の種類と、文字を使った式の扱い方を学びます。わからない量を文字で置き、量どうしの関係を式で表すと、問題を決まった手順で解けるようになります。',
+c:[['数の広がり','Natural numbers to real numbers','数えるための1, 2, 3…（自然数）から、マイナスの数（整数）、分数（有理数）、√2 や π のように小数がどこまでも続く数（実数）へと、数の世界は必要に応じて広がってきました。'],
+['文字式','Algebraic expressions','値がわからない量や変わる量を x などの文字で表したものです。「単価 × 個数」のように、関係を一般的な形で書けます。'],
+['方程式','Equations','「＝」で結ばれた式で、それを成り立たせる文字の値（解）を求めます。たとえば 2x + 3 = 11 なら、両辺から3を引いて2で割り、x = 4 です。'],
+['比・割合・百分率','Ratios and percentages','全体に対する部分の大きさを表します。前年比、利益率、消費税など、仕事で毎日使う考え方です。'],
+['指数と対数','Exponents and logarithms','同じ数を何回かけるかを表すのが指数、何回かければその数になるかを答えるのが対数です。複利、人口の増加、音の大きさ（デシベル）などに使われます。']],
+ex:{q:'100万円を年利3%の複利で10年間預けると、いくらになるでしょうか。',st:['1年後は 100万円 × 1.03 = 103万円','2年後はさらに1.03倍なので 100万円 × 1.03²','n年後は 100万円 × 1.03ⁿ という式で表せる','1.03¹⁰ ≈ 1.344 なので、10年後は約134万円'],a:'約134万円。覚えておくと便利な「72の法則」では、72 ÷ 3 = 24 で、年3%ならおよそ24年で元本が2倍になります。'},
+w:'損益分岐点の計算、見積もり、ローンや投資の利率の比較、表計算ソフトの数式づくりなど、数字を扱う仕事の基本です。',p:['関孝和','カール・フリードリヒ・ガウス'],nx:['math-linear','math-calculus']},
+{id:'math-geometry',s:'math',ja:'図形と幾何',d:'点・線・角・面積・体積など、形の性質を学びます。見た目ではなく「証明」によって正しさを確かめるのが幾何の特徴で、座標を使えば図形を式で扱うこともできます。',
+c:[['公理と証明','Axioms and proofs','誰もが認める出発点（公理）から、筋道を立てて正しさを示すことを証明といいます。エウクレイデスの『原論』がその手本です。'],
+['三平方の定理','Pythagorean theorem','直角三角形で、直角をはさむ2辺を a, b、斜辺を c とすると a² + b² = c² が成り立ちます。'],
+['相似','Similarity','形が同じで大きさだけが違う図形の関係です。地図の縮尺や模型、影の長さから木の高さを求めるときに使います。'],
+['円と円周率','Circles and π','円周 ÷ 直径はどんな円でも一定で、この値が円周率 π（約3.14159）です。円の面積は π × 半径² で求めます。'],
+['座標と三角比','Coordinates and trigonometry','図形を位置 (x, y) で表すのがデカルトの考えです。三角比（sin、cos、tan）は角度と長さを結びつけ、測量やGPSに使われます。']],
+ex:{q:'縦3m、横4mの長方形の部屋の対角線の長さは何mでしょうか。',st:['対角線は、縦と横を2辺とする直角三角形の斜辺になる','三平方の定理より 3² + 4² = 9 + 16 = 25','斜辺² = 25 なので、斜辺 = √25 = 5'],a:'5m。テレビやスマートフォンの「○インチ」も、画面の対角線の長さを表しています。'},
+w:'設計図の読み書き、店舗や倉庫のレイアウト、測量、デザイン、画面や印刷物のサイズ設計などに使われます。',p:['エウクレイデス（ユークリッド）','ルネ・デカルト','カール・フリードリヒ・ガウス'],nx:['math-linear','math-calculus']},
+{id:'math-calculus',s:'math',ja:'微分と積分',d:'変化する量を扱う数学です。微分は「その瞬間の変化の速さ」を、積分は「細かく分けて足し合わせた全体の量」を求めます。この二つは互いに逆の操作になっています（微分積分学の基本定理）。',
+c:[['関数','Functions','一つの値を決めると、もう一つの値がただ一つ決まる関係です。時間と位置、価格と売上などを関数として表します。'],
+['極限','Limits','ある値に限りなく近づけたときの行き先です。微分と積分の考え方の土台になります。'],
+['微分（導関数）','Derivatives','グラフの接線の傾き、つまりその瞬間の変化率を求めます。位置を時間で微分すると速度になります。'],
+['積分','Integrals','グラフと軸に囲まれた面積、つまり変化の積み重ねを求めます。速度を時間で積分すると、進んだ距離になります。'],
+['最大と最小','Optimization','変化率（微分）が0になる点を調べると、利益が最大になる条件やコストが最小になる条件を見つけられます。']],
+ex:{q:'ボールを落とすと、t秒間に落ちる距離はおよそ s = 5t²（m）です。3秒後の速さと、3秒間に落ちる距離を求めましょう。',st:['s = 5t² を t で微分すると、速さ v = 10t','t = 3 を代入して v = 10 × 3 = 30（m/秒）','逆に速さ 10t を0秒から3秒まで積分すると 5 × 3² = 45（m）','これは s = 5 × 3² = 45 と一致し、微分と積分が逆の関係だと確かめられる'],a:'3秒後の速さは毎秒30m、3秒間に落ちる距離は45mです。'},
+w:'成長率や限界費用など「変化の速さ」の分析、コストや在庫の最適化、物理シミュレーション、AIの学習（誤差を小さくする方向を微分で求める）に使われます。',p:['アイザック・ニュートン','ゴットフリート・ライプニッツ'],nx:['math-statistics','math-linear']},
+{id:'math-statistics',s:'math',ja:'確率と統計',d:'偶然の起こりやすさを数で表すのが確率、データから全体の傾向を読み取るのが統計です。不確かな状況で判断するための数学といえます。',
+c:[['確率','Probability','起こりうるすべての場合のうち、ある事柄が起こる割合です。サイコロで1の目が出る確率は 1/6 です。'],
+['平均と中央値','Mean and median','平均は合計を個数で割った値、中央値は小さい順に並べたときの真ん中の値です。一部に極端に大きい値があるデータでは、中央値のほうが実感に近くなります。'],
+['ばらつき（標準偏差）','Spread and standard deviation','データが平均からどれくらい散らばっているかを表す値です。同じ平均でも、ばらつきが大きいほど予測しにくくなります。'],
+['正規分布','Normal distribution','平均を中心にした左右対称の釣り鐘型の分布です。平均 ± 標準偏差1つ分の範囲に約68%、2つ分の範囲に約95%のデータが入ります。'],
+['標本調査と相関','Sampling and correlation','一部（標本）を調べて全体を推測するのが標本調査です。相関は2つの量が一緒に動く傾向ですが、相関があっても原因と結果の関係（因果関係）があるとは限りません。']],
+ex:{q:'5人の年収が 300万、350万、400万、450万、2000万円のとき、平均と中央値はいくらでしょうか。',st:['合計は 300 + 350 + 400 + 450 + 2000 = 3500（万円）','平均は 3500 ÷ 5 = 700（万円）','小さい順に並べた真ん中（3番目）は 400（万円）'],a:'平均は700万円、中央値は400万円。5人中4人が平均より下で、平均だけでは実態をつかめないことが分かります。'},
+w:'売上やアンケートの分析、品質管理、A/Bテスト、リスクの見積もり、そしてニュースの数字をうのみにしない力に直結します。',p:['カール・フリードリヒ・ガウス','フローレンス・ナイチンゲール'],nx:['math-linear','math-logic']},
+{id:'math-linear',s:'math',ja:'線形代数',d:'複数の数をひとまとめにした「ベクトル」と、数を縦横の表に並べた「行列」を使って、たくさんの量を一度に扱う数学です。データ分析やAIの計算の中心になっています。',
+c:[['ベクトル','Vectors','大きさと向きをもつ量、または数の並びです。（身長, 体重）のように、複数の特徴をまとめて一つの点として表せます。'],
+['行列','Matrices','数を縦横の表に並べたものです。表計算ソフトのシートを、まとめて計算できる一つの対象として扱うイメージです。'],
+['連立一次方程式','Systems of linear equations','複数の未知数を同時に求める問題です。行列を使うと、未知数がいくつあっても決まった手順（掃き出し法）で解けます。'],
+['行列式','Determinants','行列から計算される一つの数で、連立方程式の解がただ一つに決まるかどうかを判定できます。江戸時代の関孝和とドイツのライプニッツが、それぞれ独立に考えました。'],
+['線形変換','Linear transformations','図形の拡大・縮小や回転を、行列のかけ算で表します。コンピュータグラフィックスやゲームの画面処理の基本です。']],
+ex:{q:'鶴と亀が合わせて10匹、足は合わせて28本です。鶴と亀はそれぞれ何匹でしょうか。',st:['鶴を x 匹、亀を y 匹とすると x + y = 10、2x + 4y = 28','1つ目の式を2倍すると 2x + 2y = 20','2つ目の式から引くと 2y = 8 なので y = 4','x = 10 − 4 = 6（確かめ：2×6 + 4×4 = 12 + 16 = 28）'],a:'鶴が6匹、亀が4匹。この「式を何倍かして引く」操作を表の形で機械的に行うのが、行列による解き方です。'},
+w:'複数の項目をもつデータの分析、AI（ニューラルネットワークの計算は行列の積の連続）、コンピュータグラフィックス、検索エンジン、生産計画の最適化などに使われます。',p:['関孝和','ゴットフリート・ライプニッツ','カール・フリードリヒ・ガウス'],nx:['math-statistics','math-calculus']},
+{id:'math-logic',s:'math',ja:'論理と集合',d:'正しい推論の形と、ものの集まりの扱い方を学びます。数学全体の土台であり、プログラミングやデータベース、契約書の読解にも直結します。',
+c:[['命題と真偽','Propositions and truth values','正しい（真）か誤り（偽）かがはっきり決まる文を命題といいます。「3は偶数である」は偽の命題です。'],
+['かつ・または・でない','AND, OR and NOT','命題を組み合わせる基本の言葉です。コンピュータの回路や、検索エンジンの絞り込み条件そのものです。'],
+['「ならば」と逆・対偶','Implication, converse and contrapositive','「AならばB」が正しくても、逆の「BならばA」が正しいとは限りません。一方、対偶の「BでないならばAでない」は、もとの命題と必ず真偽が一致します。'],
+['集合とベン図','Sets and Venn diagrams','ものの集まりを集合といい、2つの集合の重なり（共通部分）や合わせたもの（和集合）を円の重なりの図で表します。'],
+['必要条件と十分条件','Necessary and sufficient conditions','「AならばB」が正しいとき、AはBであるための十分条件、BはAであるための必要条件です。議論や契約の条件を正確に読むための考え方です。']],
+ex:{q:'「東京都に住んでいるならば、日本に住んでいる」は正しい命題です。その逆と対偶は正しいでしょうか。',st:['逆は「日本に住んでいるならば、東京都に住んでいる」','大阪に住む人という反例があるので、逆は誤り','対偶は「日本に住んでいないならば、東京都に住んでいない」','これは常に成り立つので、対偶は正しい'],a:'逆は誤り、対偶は正しい。「逆も成り立つはず」という思い込みは、日常の議論でもよく起こる誤りです。'},
+w:'筋道の通った説明や報告、仕様書や契約書の読解、プログラムの条件分岐、データベースの検索条件（SQL）の組み立てに役立ちます。',p:['アリストテレス','ゴットフリート・ライプニッツ','アラン・チューリング'],nx:['math-algebra','math-statistics']}
+];
+
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const F=id=>FIELDS.find(f=>f.id===id), S=id=>SUBJ.find(s=>s.id===id), T=id=>THEMES.find(t=>t.id===id);
+const TP=(sid,ja)=>TOPICS.find(x=>x.s===sid&&x.ja===ja);
 const col=fid=>`--c:var(--c-${fid})`;
 const pplOf=sid=>P.filter(p=>p.s.includes(sid));
 const subjOf=fid=>SUBJ.filter(s=>s.f===fid);
@@ -364,7 +417,7 @@ function subject(s){
   ${H(esc(s.ja),esc(s.en),1)}<p class="lead">${esc(s.d)}</p></div></section>
   <section class="band" style="${col(f.id)}"><div class="wrap two">
   <div>${H('主なテーマ','Main Topics')}
-  <ul class="topics">${s.t.map(x=>{const [j,e]=x.split('|');return `<li><span>${esc(j)} <span class="en">${esc(e)}</span></span><span class="soon">準備中 · Coming soon</span></li>`}).join('')}</ul></div>
+  <ul class="topics">${s.t.map(x=>{const [j,e]=x.split('|'),tp=TP(s.id,j);return tp?`<li><a href="#${tp.id}" style="font-weight:700">${esc(j)} <span class="en">${esc(e)}</span></a><a class="pill" href="#${tp.id}">読む · Read →</a></li>`:`<li><span>${esc(j)} <span class="en">${esc(e)}</span></span><span class="soon">準備中 · Coming soon</span></li>`}).join('')}</ul></div>
   <div>${H('仕事や暮らしとのつながり','Connections to Work and Life')}<div class="box"><p>${esc(s.u)}</p></div>
   ${s.rel?`<div style="margin-top:28px">${H('関連する学問','Related Subjects',3)}<ul class="topics">${s.rel.map(([id,j,e])=>{const r=S(id);return `<li style="display:block"><a class="pill" style="${col(r.f)}" href="#${r.id}">${esc(r.ja)} <span style="font-weight:500;opacity:.85">${esc(r.en)}</span></a><div style="margin-top:6px">${esc(j)}<br><span class="en">${esc(e)}</span></div></li>`}).join('')}</ul></div>`:''}
   <div style="margin-top:28px">${H('同じ路線の学問','Other Subjects on This Line',3)}<div class="map" style="margin-top:14px">${route(f)}</div></div></div>
@@ -374,6 +427,31 @@ function subject(s){
   <p class="lead">新しい発見、法則の証明、理論の確立などで、人類・社会・技術の発展に貢献した人々です。</p>
   <div class="ppl" style="--card:var(--bg)">${pplOf(s.id).map(pcard).join('')}</div>
   <div class="nextprev" style="margin-top:28px">${prev?`<a href="#${prev.id}"><small>← 前の駅 Previous</small>${esc(prev.ja)} ${esc(prev.en)}</a>`:'<span></span>'}${next?`<a href="#${next.id}"><small>次の駅 Next →</small>${esc(next.ja)} ${esc(next.en)}</a>`:`<a href="#${f.id}"><small>路線の終点 End of line →</small>${esc(f.ja)}の一覧へ</a>`}</div>
+  </div></section>`;
+}
+function topic(tp){
+  const s=S(tp.s),f=F(s.f),en=(s.t.find(x=>x.split('|')[0]===tp.ja)||'|').split('|')[1];
+  const list=TOPICS.filter(x=>x.s===s.id),i=list.indexOf(tp),prev=list[i-1],next=list[i+1];
+  const tEn=x=>(s.t.find(y=>y.split('|')[0]===x.ja)||'|').split('|')[1];
+  return `<section class="band fieldhead" style="${col(f.id)}"><div class="wrap">
+  <div class="crumb"><a href="#home">目次 Contents</a><span>›</span><a href="#${f.id}">${esc(f.ja)}</a><span>›</span><a href="#${s.id}">${esc(s.ja)} ${esc(s.en)}</a><span>›</span><span>${esc(tp.ja)}</span></div>
+  ${H(esc(tp.ja),esc(en),1)}<p class="lead">${esc(tp.d)}</p></div></section>
+  <section class="band" style="${col(f.id)}"><div class="wrap">
+  ${H('キーワード','Key Concepts')}
+  <div class="grid">${tp.c.map(([j,e,t])=>`<div class="card">${H(esc(j),esc(e),3)}<p>${esc(t)}</p></div>`).join('')}</div>
+  </div></section>
+  <section class="band" style="background:var(--card);${col(f.id)}"><div class="wrap two">
+  <div>${H('例題で考える','Worked Example')}
+  <div class="box"><p style="font-weight:700">${esc(tp.ex.q)}</p>
+  <ol style="margin:14px 0 0;padding-left:1.4em">${tp.ex.st.map(x=>`<li style="margin-bottom:6px">${esc(x)}</li>`).join('')}</ol>
+  <p><span class="pill">答え · Answer</span> ${esc(tp.ex.a)}</p></div></div>
+  <div>${H('仕事や暮らしでの使いどころ','Uses at Work and in Daily Life')}<div class="box"><p>${esc(tp.w)}</p></div>
+  <div style="margin-top:28px">${H('次に学ぶとよい単元','What to Learn Next',3)}<ul class="topics">${tp.nx.map(id=>{const x=TOPICS.find(y=>y.id===id);return `<li><a href="#${x.id}" style="font-weight:700">${esc(x.ja)} <span class="en">${esc(tEn(x))}</span></a><span>→</span></li>`}).join('')}</ul></div></div>
+  </div></section>
+  <section class="band" style="${col(f.id)}"><div class="wrap">
+  ${H('この単元に関わる人物','Related People')}
+  <div class="ppl">${tp.p.map(n=>P.find(x=>x.n===n)).filter(Boolean).map(pcard).join('')}</div>
+  <div class="nextprev" style="margin-top:28px">${prev?`<a href="#${prev.id}"><small>← 前の単元 Previous</small>${esc(prev.ja)}</a>`:`<a href="#${s.id}"><small>← 学問のトップ Back</small>${esc(s.ja)}</a>`}${next?`<a href="#${next.id}"><small>次の単元 Next →</small>${esc(next.ja)}</a>`:`<a href="#${s.id}"><small>学問のトップへ Back →</small>${esc(s.ja)}</a>`}</div>
   </div></section>`;
 }
 function people(){
@@ -392,10 +470,11 @@ function render(){
   if(h==='people'){html=people();nav='people'}
   else if(F(h))html=field(F(h));
   else if(S(h))html=subject(S(h));
+  else if(TOPICS.find(x=>x.id===h))html=topic(TOPICS.find(x=>x.id===h));
   else {html=home();nav='home'}
   app.innerHTML=html;
   document.querySelectorAll('[data-nav]').forEach(a=>{if(a.dataset.nav===nav)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
-  const lbl=F(h)?F(h).ja:S(h)?S(h).ja:h==='people'?'人物と功績':'';
+  const lbl=F(h)?F(h).ja:S(h)?S(h).ja:TOPICS.find(x=>x.id===h)?TOPICS.find(x=>x.id===h).ja:h==='people'?'人物と功績':'';
   document.title=lbl?`${lbl} | 社会人のための学びの場`:'社会人のための学びの場';
   window.scrollTo(0,0);
   if(h==='people')bindPeople();

@@ -137,7 +137,7 @@ const SUBJ=[
 {id:'astronomy',f:'natural',ja:'天文学・宇宙科学',en:'Astronomy & Space Science',d:'星・惑星・銀河、そして宇宙全体の成り立ちと進化を、観測と物理法則によって研究する学問です。',t:['太陽系と惑星|The Solar System and Planets','恒星の一生|The Lives of Stars','銀河と宇宙の構造|Galaxies and Cosmic Structure','宇宙の始まりと膨張|The Big Bang and Cosmic Expansion','望遠鏡と観測技術|Telescopes and Observation','宇宙開発と探査|Space Exploration'],u:'暦や時刻、GPSなどの衛星技術、宇宙ビジネスのニュースの理解に役立ちます。夜空を見上げる楽しみも深まります。'},
 {id:'chemistry',f:'natural',ja:'化学',en:'Chemistry',d:'物質が何からできていて、どのように変化するのかを調べる学問です。原子と分子の組み合わせで、身の回りの物の性質を説明します。',t:['原子と元素|Atoms and Elements','周期表|The Periodic Table','化学反応|Chemical Reactions','酸と塩基|Acids and Bases','有機化学|Organic Chemistry','高分子と材料|Polymers and Materials'],u:'素材・食品・医薬品・環境対策など製造業の多くを支えます。薬品や洗剤を安全に扱う判断にも役立ちます。'},
 {id:'biology',f:'natural',ja:'生物学',en:'Biology',d:'生き物の体の仕組み、遺伝、進化、そして生き物どうしや環境との関係を探る学問です。',t:['細胞|Cells','遺伝とDNA|Genetics and DNA','進化|Evolution','生態系|Ecosystems','体の仕組み|Physiology','微生物|Microbiology','幹細胞と発生|Stem Cells and Development'],u:'健康・食・環境のニュースを読み解く力や、バイオ産業を理解する土台になります。'},
-{id:'earth-science',f:'natural',ja:'地球科学',en:'Earth Science',d:'地球の内部・大地・海・大気の仕組みと、地震・火山・気象などの自然現象を研究する学問です。',t:['地質学と岩石|Geology','プレートと地震・火山|Plate Tectonics, Earthquakes and Volcanoes','海洋学|Oceanography','気象学|Meteorology','気候と気候変動|Climate and Climate Change','自然災害と防災|Natural Hazards and Disaster Prevention'],u:'地震や豪雨などの災害への備え、天気予報や気候変動のニュースを正しく読み解く力になります。'},
+{id:'earth-science',f:'natural',ja:'地球科学',en:'Earth Science',d:'地球の内部・大地・海・大気の仕組みと、地震・火山・気象などの自然現象を研究する学問です。',t:['地球の誕生と歴史|Origin and History of the Earth','地質学と岩石|Geology','プレートと地震・火山|Plate Tectonics, Earthquakes and Volcanoes','海洋学|Oceanography','気象学|Meteorology','気候と気候変動|Climate and Climate Change','自然災害と防災|Natural Hazards and Disaster Prevention'],u:'地震や豪雨などの災害への備え、天気予報や気候変動のニュースを正しく読み解く力になります。'},
 {id:'info-science',f:'natural',ja:'情報科学',en:'Information Science',d:'情報とは何か、計算とは何かを理論的に研究する学問です。アルゴリズム（計算の手順）や計算の限界を扱います。',t:['情報量とビット|Information and Bits','アルゴリズム|Algorithms','データ構造|Data Structures','計算理論|Theory of Computation','計算の複雑さ|Computational Complexity','暗号|Cryptography'],u:'AIやデジタル化を、使われる側ではなく使いこなす側として理解するための基礎です。',rel:[['ai','情報科学から発展した人工知能は、独立した学問として紹介しています。','Artificial intelligence, which grew out of information science.']]},
 {id:'ai',f:'natural',ja:'人工知能（AI）',en:'Artificial Intelligence',d:'学習・推論・認識・言葉の理解など、人間の知的な働きをコンピュータで実現する方法を研究する学問です。情報科学から生まれ、数学・統計・脳科学・言語学とも深く結びついています。',t:['機械学習|Machine Learning','ニューラルネットワークと深層学習|Neural Networks and Deep Learning','自然言語処理と生成AI|Natural Language Processing and Generative AI','画像認識|Computer Vision','探索と推論|Search and Reasoning','AIの倫理と社会|AI Ethics and Society'],u:'生成AIを仕事で上手に使う力、AIの得意・不得意を見きわめる目、AIに関わるルールやリスクを判断する基礎になります。',rel:[['info-science','学習の仕組みや推論などAIの理論は情報科学から生まれました。','AI theory grew out of information science.'],['info-eng','AIを組み込んだシステムやロボットを実際につくる技術は情報工学で学びます。','Building AI systems in practice is part of computer engineering.']]},
 {id:'mechanical',f:'engineering',ja:'機械工学',en:'Mechanical Engineering',d:'動く仕組みを設計する学問です。力・熱・流れ・材料の知識をもとに、エンジンやロボット、生産設備をつくります。',t:['材料力学|Strength of Materials','熱力学|Thermodynamics','流体力学|Fluid Mechanics','機械力学|Machine Dynamics','設計と製図|Design and Drafting','ロボット工学|Robotics'],u:'製造業の現場、設備の保全、自動車やロボット産業を理解するのに役立ちます。'},
@@ -407,8 +407,15 @@ c:[['ロケットと第一宇宙速度','Rockets and orbital velocity','地表�
 ['惑星探査とサンプルリターン','Planetary exploration and sample return','日本の「はやぶさ」は2010年に小惑星イトカワの微粒子を、「はやぶさ2」は2020年に小惑星リュウグウの試料を地球に持ち帰りました。'],
 ['衛星測位（GPS）','Satellite navigation (GPS)','複数の衛星から届く電波の時間差から位置を求めます。正確な位置を出すには、相対性理論にもとづく時計のずれの補正が欠かせません。']],
 ex:{q:'国際宇宙ステーション（高度約400km、秒速約7.7km）は、地球を1周するのに何分かかるでしょうか。',st:['回る円の半径は、地球の半径約6400km + 高度400km = 6800km','1周の長さは 2 × 3.14 × 6800 ≒ 42,700km','42,700 ÷ 7.7 ≒ 5550秒','5550秒 ≒ 92分'],a:'約90分。1日に地球を約16周しています。'},
-w:'天気予報、カーナビ、衛星放送、災害の監視など、衛星に支えられた暮らしの仕組みや、成長する宇宙ビジネスを理解できます。',p:['アイザック・ニュートン','ヨハネス・ケプラー','アルベルト・アインシュタイン'],nx:['astro-solar','astro-telescope']}
-
+w:'天気予報、カーナビ、衛星放送、災害の監視など、衛星に支えられた暮らしの仕組みや、成長する宇宙ビジネスを理解できます。',p:['アイザック・ニュートン','ヨハネス・ケプラー','アルベルト・アインシュタイン'],nx:['astro-solar','astro-telescope']},
+{id:'earth-history',s:'earth-science',ja:'地球の誕生と歴史',d:'地球は約46億年前に生まれ、海の誕生、生命の誕生、大陸の移動、生物の大量絶滅などを経て今の姿になりました。地層や岩石、化石に刻まれた「地球の歴史」を読み解きます。',
+c:[['地球と月の誕生','Formation of the Earth and the Moon','約46億年前、太陽のまわりのちりや岩のかたまり（微惑星）が衝突・合体して地球ができました。初期の地球はマグマの海に覆われていました。月は、誕生まもない地球に火星ほどの天体がぶつかってできたとする「巨大衝突説」が有力です。'],
+['海と生命の誕生','Oceans and the origin of life','地球が冷えると大気中の水蒸気が雨となって降り注ぎ、海ができました。最初の生命は、約40億〜38億年前に海の中で生まれたと考えられています。'],
+['酸素の増加','The rise of oxygen','光合成をする微生物（シアノバクテリア）が酸素をつくり出し、約24億年前から大気中の酸素が増えました。これが、のちに酸素で呼吸する生物が栄える土台になりました。'],
+['地質時代と化石','Geologic time and fossils','地層と化石をもとに、地球の歴史を古生代・中生代・新生代などに区分します。約5億4000万年前のカンブリア紀には、多様な動物が一気に現れました（カンブリア爆発）。'],
+['大陸移動と大量絶滅','Continental drift and mass extinctions','大陸は数億年かけて集まったり分かれたりを繰り返し、約3億〜2億年前には超大陸パンゲアがありました。約6600万年前には巨大な隕石の衝突で、恐竜を含む多くの生物が絶滅しました。']],
+ex:{q:'地球の46億年の歴史を1年のカレンダーに縮めると、生命の誕生、恐竜の絶滅、現在の人類の登場はいつになるでしょうか。',st:['46億年 ÷ 365日 ≒ 1260万年が「1日」にあたる','生命の誕生（約38億年前）は、誕生から約8億年後なので 8億 ÷ 1260万 ≒ 64日目、つまり3月上旬','恐竜の絶滅（約6600万年前）は 6600万 ÷ 1260万 ≒ 5日前、つまり12月26日ごろ','1時間は約52万年なので、人類（約30万年前）の登場は年末の約34分前'],a:'生命の誕生は3月上旬、恐竜の絶滅は12月26日ごろ、人類の登場は大みそかの夜11時26分ごろ。地球の歴史のほとんどは、人類のいない時代でした。'},
+w:'石油や石炭、鉱物資源がどのようにできたか、活断層と地震のリスク、気候変動を長い時間軸で考える視点が身につきます。千葉県の地層にちなむ地質時代の名前「チバニアン」（2020年に認定）のようなニュースも身近になります。',p:['チャールズ・ライエル','アルフレート・ヴェーゲナー','チャールズ・ダーウィン'],nx:['astro-solar','astro-cosmology']}
 ];
 
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -481,7 +488,7 @@ function subject(s){
 function topic(tp){
   const s=S(tp.s),f=F(s.f),en=(s.t.find(x=>x.split('|')[0]===tp.ja)||'|').split('|')[1];
   const list=TOPICS.filter(x=>x.s===s.id),i=list.indexOf(tp),prev=list[i-1],next=list[i+1];
-  const tEn=x=>(s.t.find(y=>y.split('|')[0]===x.ja)||'|').split('|')[1];
+  const tEn=x=>(S(x.s).t.find(y=>y.split('|')[0]===x.ja)||'|').split('|')[1];
   return `<section class="band fieldhead" style="${col(f.id)}"><div class="wrap">
   <div class="crumb"><a href="#home">目次 Contents</a><span>›</span><a href="#${f.id}">${esc(f.ja)}</a><span>›</span><a href="#${s.id}">${esc(s.ja)} ${esc(s.en)}</a><span>›</span><span>${esc(tp.ja)}</span></div>
   ${H(esc(tp.ja),esc(en),1)}<p class="lead">${esc(tp.d)}</p></div></section>

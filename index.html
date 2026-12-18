@@ -120,6 +120,25 @@ footer .wrap{padding-block:28px;display:flex;flex-wrap:wrap;gap:8px 24px;font-si
 .idx-u a:hover{text-decoration:underline}
 .idx-u .en{font-size:12.5px}
 .idx-hide .idx-u{display:none}
+/* search */
+nav.main a.nav-s svg{display:inline-block;vertical-align:-2px;margin-right:4px}
+.sform{margin-top:22px}
+.sform label{flex:1 0 100%}
+.sbar{display:flex;gap:8px;width:min(100%,560px)}
+.sbar input{flex:1;width:auto!important;-webkit-appearance:none;appearance:none}
+.sbar .chip{padding:8px 16px}
+.sr-sum{margin:26px 0 0;font-size:17px}.sr-sum b{font-family:Figtree,sans-serif;font-size:22px}
+.sr-g{margin-top:30px;scroll-margin-top:180px}.sr-g h2 small{font-size:.6em;font-weight:700;color:var(--sub)}
+.sr-list{list-style:none;padding:0;margin:14px 0 12px;display:grid;gap:12px}
+.sr-i{background:var(--card);border-radius:14px;padding:14px 18px;border-left:6px solid var(--c)}
+.sr-i p{margin:6px 0 0;font-size:15.5px;line-height:1.7;overflow-wrap:anywhere}
+.sr-c,.sr-l{font-size:13px;color:var(--sub)}
+.sr-l{margin-top:4px;font-weight:700}
+.sr-t{display:block;font-weight:700;font-size:18px;line-height:1.35;text-decoration:none;color:var(--ink)}
+a.sr-t:hover{text-decoration:underline}
+.sr-k{font-weight:700;font-size:15px;margin-top:4px}
+.sr-i .tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+mark{background:light-dark(#ffe066,#6b5800);color:inherit;border-radius:3px;padding:0 1px}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
@@ -133,6 +152,7 @@ footer .wrap{padding-block:28px;display:flex;flex-wrap:wrap;gap:8px 24px;font-si
     <a href="#home" data-nav="home">目次<span>Contents</span></a>
     <a href="#list" data-nav="list">一覧表<span>Index</span></a>
     <a href="#people" data-nav="people">人物と功績<span>People</span></a>
+    <a href="#search" data-nav="search" class="nav-s"><svg width="15" height="15" viewBox="0 0 16 16" aria-hidden="true"><circle cx="6.5" cy="6.5" r="5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M10.5 10.5 15 15" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>検索<span>Search</span></a>
   </nav>
 </div></header>
 <main id="app"><div class="wrap band"><h1>社会人のための学びの場<span class="en">A Place to Learn for Working Adults</span></h1><p class="lead">読み込み中です…</p></div></main>
@@ -2899,7 +2919,7 @@ const H=(ja,en,lv=2)=>`<h${lv}>${ja}<span class="en">${en}</span></h${lv}>`;
 function home(){
   return `<section class="band"><div class="wrap hero">
   <div>${H('社会人のための学びの場','A Place to Learn for Working Adults',1)}
-  <p class="lead">学問の世界を6本の路線に見立てた目次です。気になる駅（学問）を選ぶと、その学問の概要と、発見や理論で社会を前に進めた人物を紹介します。</p></div>
+  <p class="lead">学問の世界を6本の路線に見立てた目次です。気になる駅（学問）を選ぶと、その学問の概要と、発見や理論で社会を前に進めた人物を紹介します。</p>${sForm('hq')}</div>
   <div class="map" aria-label="目次 Contents">${FIELDS.map(route).join('')}</div>
   <p><a class="chip" style="display:inline-block" href="#list">すべてのページを一覧表で見る<span>See the index of all pages</span></a></p>
   </div></section>
@@ -2992,6 +3012,7 @@ function list(){
   <div class="crumb"><a href="#home">目次 Contents</a><span>›</span><span>一覧表</span></div>
   ${H('一覧表','Index of All Pages',1)}
   <p class="lead">${FIELDS.length}分野・${SUBJ.length}学問・${nT}単元のすべてのページを、分野 → 学問 → 単元の順に並べました。名前を選ぶと、そのページに移動します。</p>
+  ${sForm('lq')}
   <nav class="scroll" aria-label="分野へ移動 Jump to field">${FIELDS.map(f=>`<button class="chip" style="border-color:var(--c-${f.id})" data-go="ix-${f.id}">${esc(f.ja)}<span>${esc(f.en)}</span></button>`).join('')}<button class="chip" id="ixt">単元を隠す<span>Hide units</span></button></nav>
   <div id="ixb">${FIELDS.map(f=>`<section class="idx-f" id="ix-${f.id}" style="${col(f.id)}"><a href="#${f.id}">${H(esc(f.ja),esc(f.en))}</a>
   <ul class="idx-s">${subjOf(f.id).map(s=>{const us=s.t.map(x=>{const [j,e]=x.split('|');return [j,e,TP(s.id,j)]}).filter(u=>u[2]);
@@ -3008,6 +3029,7 @@ function render(){
   const h=(location.hash||'').slice(1)||'home';
   let html,nav='';
   if(h==='people'){html=people();nav='people'}
+  else if(h==='search'||h.startsWith('search?')){html=search();nav='search'}
   else if(h==='list'){html=list();nav='list'}
   else if(F(h))html=field(F(h));
   else if(S(h))html=subject(S(h));
@@ -3015,11 +3037,12 @@ function render(){
   else {html=home();nav='home'}
   app.innerHTML=html;
   document.querySelectorAll('[data-nav]').forEach(a=>{if(a.dataset.nav===nav)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
-  const lbl=F(h)?F(h).ja:S(h)?S(h).ja:TOPICS.find(x=>x.id===h)?TOPICS.find(x=>x.id===h).ja:h==='people'?'人物と功績':h==='list'?'一覧表':'';
+  const lbl=F(h)?F(h).ja:S(h)?S(h).ja:TOPICS.find(x=>x.id===h)?TOPICS.find(x=>x.id===h).ja:h==='people'?'人物と功績':h==='list'?'一覧表':nav==='search'?(sQ()?`「${sQ()}」の検索`:'検索'):'';
   document.title=lbl?`${lbl} | 社会人のための学びの場`:'社会人のための学びの場';
   window.scrollTo(0,0);
   if(h==='people')bindPeople();
   if(h==='list')bindList();
+  bindForms();
 }
 function bindPeople(){
   const q=document.getElementById('pq'),none=document.getElementById('none');
@@ -3029,6 +3052,100 @@ function bindPeople(){
     document.querySelectorAll('.theme').forEach(sec=>{let n=0;sec.querySelectorAll('.pc').forEach(c=>{const ok=!v||c.dataset.q.includes(v);c.hidden=!ok;if(ok)n++});sec.hidden=!n;any+=n});
     none.hidden=!!any;
   });
+}
+/* 語句検索 Search: ひらがな/カタカナ・全角/半角・大文字/小文字・長音やスペースの違いを区別しない */
+const NC=new Map(),SKIP=/[\s・･·ー\-‐－―〜~、。,.]/;
+const nch=c=>{let r=NC.get(c);if(r===undefined){r=c.normalize('NFKC').toLowerCase().replace(/[\u30a1-\u30f6]/g,k=>String.fromCharCode(k.charCodeAt(0)-96));if(SKIP.test(r))r=r.replace(/[\s・･·ー\-‐－―〜~、。,.]/g,'');NC.set(c,r)}return r};
+function nz(t){let n='',a=[],b=[],i=0;for(const c of t){const r=nch(c);for(let k=0;k<r.length;k++){n+=r[k];a.push(i);b.push(i+c.length)}i+=c.length}return {t,n,a,b}}
+const qn=q=>q.normalize('NFKC').split(/\s+/).map(w=>nz(w).n).filter(Boolean);
+let IDX=null;
+function buildIdx(){
+  const D=[],tEn=x=>(S(x.s).t.find(y=>y.split('|')[0]===x.ja)||'|').split('|')[1]||'';
+  const add=(g,href,ja,en,f,crumb,parts,p)=>D.push({g,href,ja,en,f,crumb,p,ti:nz(ja+' '+en),parts:parts.filter(x=>x&&x[1]).map(([l,t])=>({l,...nz(String(t))}))});
+  const xs=x=>x&&x.i?x.i.map(r=>[x.ja+'：'+r[0],r.join(' ')]):[];
+  FIELDS.forEach(f=>add('f','#'+f.id,f.ja,f.en,f.id,'',[['',f.d],['',f.q.join(' ')]]));
+  SUBJ.forEach(s=>add('s','#'+s.id,s.ja,s.en,s.f,F(s.f).ja,[['',s.d],['仕事や暮らしとのつながり',s.u],...s.t.map(x=>['主なテーマ',x.replace('|',' ')]),...(s.hl?s.hl.i.map(r=>[s.hl.ja,r[0]+' '+r[1]+' '+r[4]]):[])]));
+  TOPICS.forEach(tp=>{const s=S(tp.s);add('t','#'+tp.id,tp.ja,tEn(tp),s.f,F(s.f).ja+' › '+s.ja,[['',tp.d],...tp.c.map(([j,e,t])=>['キーワード：'+j,j+' '+e+' '+t]),...xs(tp.x),...xs(tp.x2),['例題',tp.ex.q+' '+tp.ex.st.join(' ')+' '+tp.ex.a],['使いどころ',tp.w]])});
+  P.forEach(p=>add('p','',p.n,p.o,S(p.s[0]).f,p.y+' · '+p.c,[['',p.k],['',p.a],['',p.c],['関係する学問',p.s.map(x=>S(x).ja+' '+S(x).en).join(' ')],['テーマ',T(p.t)?T(p.t).ja:'']],p));
+  return D;
+}
+/* 3文字以下の英数字（AI など）は単語の一部（sustainability の ai など）に一致させない */
+const AN=/[a-z0-9]/,short=w=>w.length<=3&&/^[a-z0-9]+$/.test(w);
+function idxOf(n,w,f=0){let i=n.indexOf(w,f);if(!short(w))return i;while(i>=0&&(AN.test(n[i-1]||'')||AN.test(n[i+w.length]||'')))i=n.indexOf(w,i+1);return i}
+const has=(n,w)=>idxOf(n,w)>=0;
+function findAll(n,ws){const r=[];ws.forEach(w=>{let i=idxOf(n,w);while(i>=0){r.push([i,i+w.length]);i=idxOf(n,w,i+w.length)}});return r.sort((x,y)=>x[0]-y[0])}
+function mark(o,lo,hi){/* o: nz結果, 表示範囲 lo..hi(原文の位置) にハイライト */
+  let out='',pos=lo;
+  const rs=findAll(o.n,o.ws).map(([s,e])=>[o.a[s],o.b[e-1]]).filter(([s,e])=>s>=lo&&e<=hi);
+  rs.forEach(([s,e])=>{if(s<pos)return;out+=esc(o.t.slice(pos,s))+'<mark>'+esc(o.t.slice(s,e))+'</mark>';pos=e});
+  return out+esc(o.t.slice(pos,hi));
+}
+function snip(o,ws,all){
+  o.ws=ws;const r=findAll(o.n,ws);
+  if(all||!r.length){const hi=all?o.t.length:Math.min(o.t.length,90);return mark(o,0,hi)+(hi<o.t.length?'…':'')}
+  const s=o.a[r[0][0]];let lo=Math.max(0,s-36),hi=Math.min(o.t.length,s+84);
+  return (lo>0?'…':'')+mark(o,lo,hi)+(hi<o.t.length?'…':'');
+}
+function runSearch(q){
+  const ws=qn(q);if(!ws.length)return null;
+  IDX=IDX||buildIdx();
+  const res=[];
+  IDX.forEach((d,ord)=>{
+    let sc=0,hit=null;
+    for(const w of ws){
+      if(has(d.ti.n,w)){sc+=d.ti.n.startsWith(w)?14:10;if(nz(d.ja).n===w)sc+=20;continue}
+      const p=d.parts.find(x=>has(x.n,w));if(!p){sc=-1;break}
+      sc+=p.l.startsWith('キーワード')?4:2;hit=hit||p;
+      sc+=Math.min(6,d.parts.reduce((m,x)=>m+findAll(x.n,[w]).length,0))*.5;
+    }
+    if(sc>0)res.push({d,sc,ord,hit});
+  });
+  res.sort((x,y)=>y.sc-x.sc||x.ord-y.ord);
+  return {ws,res};
+}
+const GR=[['f','分野','Fields'],['s','学問','Subjects'],['t','単元','Units'],['p','人物','People']];
+const sForm=(id,v='')=>`<form class="search sform" data-sform role="search" action="#search"><label for="${id}" class="en" style="font-size:15px">語句で検索 · Search</label><span class="sbar"><input id="${id}" name="q" type="search" enterkeyhint="search" value="${esc(v)}" placeholder="例：ワクチン、NISA、地震" autocomplete="off" autocapitalize="off" spellcheck="false"><button class="chip" type="submit">検索<span>Search</span></button></span></form>`;
+const sQ=()=>{const h=(location.hash||'').slice(1);return h.startsWith('search?')?new URLSearchParams(h.slice(7)).get('q')||'':''};
+function search(){
+  return `<section class="band"><div class="wrap">
+  <div class="crumb"><a href="#home">目次 Contents</a><span>›</span><span>検索</span></div>
+  ${H('語句で検索','Search',1)}
+  ${sForm('sq',sQ())}
+  <p class="note" style="margin:10px 0 0;max-width:44em">分野・学問・単元・人物のすべてから探します。ひらがな・カタカナ、全角・半角、長音（ー）の違いは区別しません。スペースで区切ると、すべての語を含むものを表示します。</p>
+  <div id="sr" aria-live="polite"></div>
+  </div></section>`;
+}
+const EX=['ワクチン','NISA','地震','ニュートン','AI','気候変動','消費税','印象派'];
+const SHOW=20;
+function showResults(q){
+  const box=document.getElementById('sr'),r=runSearch(q);
+  if(!r){box.innerHTML=`<p class="note" style="margin-top:22px">検索の例 · Try：</p><div class="scroll" style="flex-wrap:wrap;margin-top:6px">${EX.map(w=>`<button class="chip" type="button" data-ex="${esc(w)}">${esc(w)}</button>`).join('')}</div>`;bindEx();return}
+  const by=Object.fromEntries(GR.map(([g])=>[g,r.res.filter(x=>x.d.g===g)]));
+  if(!r.res.length){box.innerHTML=`<p class="empty">「${esc(q)}」を含むページは見つかりませんでした。別の言い方や、短い語でお試しください。<br><span class="en">No results. Try a different or shorter word.</span></p>`;return}
+  const item=({d,hit})=>{
+    const ti=Object.assign({},d.ti,{ws:r.ws}),title=mark(ti,0,d.ja.length),ten=mark(ti,d.ja.length+1,ti.t.length);
+    if(d.g==='p'){const p=d.p,a=d.parts.find(x=>x.t===p.a)||d.parts[1],k=d.parts[0];
+      return `<li class="sr-i" style="${col(d.f)}"><div class="sr-c">${esc(d.crumb)}</div><div class="sr-t">${title} <span class="en">${ten}</span></div><div class="sr-k">${snip(k,r.ws,1)}</div><p>${snip(a,r.ws,1)}</p><div class="tags">${p.s.map(tag).join('')}</div></li>`}
+    const pt=hit||d.parts[0];
+    return `<li class="sr-i" style="${col(d.f)}">${d.crumb?`<div class="sr-c">${esc(d.crumb)}</div>`:''}<a class="sr-t" href="${d.href}">${title} <span class="en">${ten}</span></a>${hit&&pt.l?`<div class="sr-l">${esc(pt.l)}</div>`:''}<p>${snip(pt,r.ws)}</p></li>`;
+  };
+  box.innerHTML=`<p class="sr-sum">「${esc(q)}」の検索結果 <b>${r.res.length}</b>件 <span class="en">${r.res.length} results</span></p>
+  <nav class="scroll" aria-label="種類へ移動">${GR.filter(([g])=>by[g].length).map(([g,j,e])=>`<button class="chip" type="button" data-go="sg-${g}">${j} ${by[g].length}<span>${e}</span></button>`).join('')}</nav>
+  ${GR.filter(([g])=>by[g].length).map(([g,j,e])=>`<section class="sr-g" id="sg-${g}">${H(`${j}<small> ${by[g].length}件</small>`,e,2)}<ol class="sr-list">${by[g].slice(0,SHOW).map(item).join('')}</ol>${by[g].length>SHOW?`<button class="chip" type="button" data-more="${g}">さらに表示（残り${by[g].length-SHOW}件）<span>Show more</span></button>`:''}</section>`).join('')}`;
+  box.querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click',()=>document.getElementById(b.dataset.go)?.scrollIntoView({behavior:'smooth'})));
+  box.querySelectorAll('[data-more]').forEach(b=>b.addEventListener('click',()=>{b.previousElementSibling.insertAdjacentHTML('beforeend',by[b.dataset.more].slice(SHOW).map(item).join(''));b.remove()}));
+}
+function bindEx(){document.querySelectorAll('[data-ex]').forEach(b=>b.addEventListener('click',()=>{const i=document.getElementById('sq');i.value=b.dataset.ex;i.dispatchEvent(new Event('input'))}))}
+function bindForms(){
+  document.querySelectorAll('[data-sform]').forEach(f=>{
+    const i=f.querySelector('input');
+    f.addEventListener('submit',e=>{e.preventDefault();const v=i.value.trim();
+      if(i.id==='sq'){i.blur();document.getElementById('sr').scrollIntoView({behavior:'smooth'});return}
+      location.hash='search'+(v?'?q='+encodeURIComponent(v):'')});
+  });
+  const i=document.getElementById('sq');if(!i)return;
+  let tm;i.addEventListener('input',()=>{clearTimeout(tm);tm=setTimeout(()=>{const v=i.value.trim();history.replaceState(null,'','#search'+(v?'?q='+encodeURIComponent(v):''));document.title=(v?`「${v}」の検索`:'検索')+' | 社会人のための学びの場';showResults(v)},150)});
+  showResults(sQ().trim());
 }
 addEventListener('hashchange',render);
 render();
